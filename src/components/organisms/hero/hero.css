@@ -49,6 +49,11 @@
   padding-top: calc(680 / 1200 * 100%);
 }
 
+/* imageMobile wraps the img in <picture>; the wrapper takes no box of its own */
+.dac-hero__media picture {
+  display: contents;
+}
+
 .dac-hero__image {
   position: absolute;
   inset: 0;

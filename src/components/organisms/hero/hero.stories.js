@@ -21,6 +21,7 @@ export default {
   args: {
     content: "full",
     image: "photo",
+    imageMobile: "none",
     eyebrow: "Deep Tech · Computer Vision",
     title: "Custom AI Eye Tracking Software Development",
     highlight: "AI Eye Tracking",
@@ -45,6 +46,13 @@ export default {
       description:
         "`{ src, alt, kind, position?, overlay? }`. Photo (kind photo) or gradient cover (kind cover), 1200 × 680. No tint or overlay on photos.",
     },
+    imageMobile: {
+      control: "inline-radio",
+      options: ["none", "cover"],
+      mapping: { none: null, cover: { src: COVER.src, kind: "cover" } },
+      description:
+        "Art direction `{ src, kind? }`: replaces the image on mobile and tablet (below 1280 px), for example a colored cover when the desktop shows a photo. Keeps the alt text of `image`.",
+    },
     eyebrow: { control: "text", description: "About 32 characters, shown uppercase; empty hides it" },
     title: { control: "text", description: "H1: 2 lines on desktop, about 45 characters, no period at the end" },
     highlight: { control: "text", description: "One phrase of the title (1 to 3 words) in the gradient" },
@@ -65,7 +73,8 @@ export default {
           "Desktop: text in columns 1 to 5, column 6 empty, image from column 7 bleeding to the right edge of the screen; the text is centred on the image. " +
           "Content short keeps the cover ratio 1200 × 680 (no crop). Content full adds the description and a stats row under a full-width divider (second stat on column 7); " +
           "the image then stretches to the text height and is cropped by about 24% of its width (`object-fit: cover`, the photo keeps its subject on the right). " +
-          "Tablet and mobile: text, then the image full width at 1200 × 680, then the stats (in a row on tablet, stacked on mobile). " +
+          "Tablet and mobile: text, then the image full width at 1200 × 680 with a hard edge (no fade), then the stats (in a row on tablet, stacked on mobile). " +
+          "`imageMobile` swaps the image for the stacked layout (art direction), as on the Eye Tracking page: photo on desktop, colored cover on mobile (Figma 870:10717, variant A). " +
           "Variants: content full or short; image photo or gradient cover. Photos get no tint or overlay (the Cool Blue tint was dropped). " +
           "The `image.overlay` slot takes extra markup inside the image frame, for example the AI image label (WIP). " +
           "Content limits: H1 2 lines (about 45 characters), one highlighted phrase, description about 160 characters, eyebrow about 32 characters, 2 or 3 stats, one primary button. " +
@@ -113,5 +122,11 @@ export const ShortCoverTablet = {
 export const ShortCoverMobile = {
   name: "Short · Gradient cover · Mobile",
   args: { content: "short", image: "cover" },
+  globals: mobile,
+};
+
+export const ShortPhotoCoverOnMobile = {
+  name: "Short · Photo, cover on mobile · Mobile",
+  args: { content: "short", imageMobile: "cover" },
   globals: mobile,
 };

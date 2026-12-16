@@ -107,6 +107,7 @@ Rules:
 
 - **Cover ratio 1200 × 680** (about 1.76:1) for case study and blog covers and the hero image slot. Use `aspect-ratio: 1200 / 680` so covers go in without cropping; where a block forces another ratio, crop at most about 25% and protect the subject with `object-position`.
 - No color overlays or tints on photos (the blue hero tint was dropped).
+- Hero on mobile and tablet: text first, then the image full width at 1200 × 680 with a hard edge, no fade into the dark panel. A page may swap in a colored cover for this stacked layout with the hero's `imageMobile` (art direction).
 - Photos in groups (capabilities) may be small; device photos stay in color because they show heatmaps.
 - Every image needs an `alt` text. Decorative images use `alt=""`.
 - AI generated or modified images get the AI label (work in progress).

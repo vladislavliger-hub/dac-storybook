@@ -1,4 +1,5 @@
 import { servicePage } from "../../templates/service-page/service-page.js";
+import { asset } from "../../../utils/asset.js";
 import { intro } from "../../organisms/intro/intro.js";
 import { trustedBy } from "../../organisms/trusted-by/trusted-by.js";
 import { devices } from "../../organisms/devices/devices.js";
@@ -36,6 +37,16 @@ export const EYE_TRACKING_SECTIONS = [
   ["Contact", () => contact()],
 ];
 
+/**
+ * Hero as in Figma: content short; the photo on desktop (870:10335) and a colored cover on
+ * mobile and tablet (870:10717, variant A). The cover is a placeholder from another case
+ * until the page gets its own gradient cover.
+ */
+export const EYE_TRACKING_HERO = {
+  content: "short",
+  imageMobile: { src: asset("hero/ai-defect-detection.webp"), kind: "cover" },
+};
+
 /** The full Eye Tracking service page with the content from Figma. */
 export const eyeTrackingPage = () =>
-  servicePage({ sections: EYE_TRACKING_SECTIONS.map(([, render]) => render()) });
+  servicePage({ hero: EYE_TRACKING_HERO, sections: EYE_TRACKING_SECTIONS.map(([, render]) => render()) });

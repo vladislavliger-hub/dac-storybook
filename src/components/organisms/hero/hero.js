@@ -20,14 +20,17 @@ const DEFAULT_STATS = [
  * Hero / Service (Figma 969:1164): the first block of a service page, on the dark ground
  * with the gradient strip on top. Holds the page's only H1.
  * Desktop: text in columns 1 to 5, column 6 empty, image from column 7 bleeding to the right
- * edge of the screen. Tablet and mobile: text, then the image full width, then the stats.
- * Photos get no tint or overlay.
+ * edge of the screen. Tablet and mobile: text, then the image full width at 1200 x 680 with a
+ * hard edge (no fade), then the stats. Photos get no tint or overlay.
  *
  * @param {object} props
  * @param {"full"|"short"} [props.content="full"] full adds the description and the stats row
  * @param {{src: string, alt: string, kind?: "photo"|"cover", position?: string, overlay?: string}} [props.image]
  *   kind "photo" (the default focus keeps the subject on the right) or "cover" (gradient cover, centred);
  *   position overrides object-position; overlay is extra markup inside the image frame (for example the AI image label)
+ * @param {{src: string, kind?: "photo"|"cover"}|null} [props.imageMobile=null] art direction: replaces the image
+ *   on mobile and tablet (stacked layout, below 1280 px), for example a colored cover when the desktop shows a photo
+ *   (Figma mobile 918:5558). The img keeps the alt text of props.image.
  * @param {string} [props.eyebrow="Deep Tech · Computer Vision"] about 32 characters, empty hides it
  * @param {string} [props.title="Custom AI Eye Tracking Software Development"] H1, 2 lines, about 45 characters, no period
  * @param {string} [props.highlight="AI Eye Tracking"] one phrase of the title (1 to 3 words) in the gradient
@@ -39,6 +42,7 @@ const DEFAULT_STATS = [
 export const hero = ({
   content = "full",
   image = DEFAULT_IMAGE,
+  imageMobile = null,
   eyebrow = "Deep Tech · Computer Vision",
   title = "Custom AI Eye Tracking Software Development",
   highlight = "AI Eye Tracking",
@@ -52,6 +56,7 @@ export const hero = ({
   const kind = img.kind === "cover" ? "cover" : "photo";
   const focus = img.position ? ` style="--_focus: ${img.position}"` : "";
   const showStats = full && Array.isArray(stats) && stats.length > 0;
+  const imgTag = `<img class="dac-hero__image" src="${img.src}" alt="${img.alt || ""}" width="1200" height="680" fetchpriority="high" decoding="async">`;
 
   return (
     `<section class="${cx(
@@ -70,7 +75,9 @@ export const hero = ({
       : "") +
     `</div>` +
     `<figure class="dac-hero__media"${focus}>` +
-    `<img class="dac-hero__image" src="${img.src}" alt="${img.alt || ""}" width="1200" height="680" fetchpriority="high" decoding="async">` +
+    (imageMobile && imageMobile.src
+      ? `<picture><source media="(max-width: 1279.98px)" srcset="${imageMobile.src}" width="1200" height="680">${imgTag}</picture>`
+      : imgTag) +
     (img.overlay || "") +
     `</figure>` +
     `</div></div>` +
