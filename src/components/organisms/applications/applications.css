@@ -1,0 +1,54 @@
+/* Applications (Figma 918:5225 desktop, 918:5660 mobile).
+   Split heading in columns 1 to 4, tiles in columns 5 to 12 on desktop (2 per row, 4 columns each).
+   Tablet: heading above, 2 tiles per row. Mobile: heading above, 1 tile per row.
+   Tiles are white panels on the sunken ground: sharp corners, no shadow, not interactive. */
+
+.dac-applications__tiles {
+  --col-lg: 5 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+}
+
+.dac-applications__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* On a white section the tiles need an edge */
+.dac-applications--outlined .dac-applications__tile {
+  border: 1px solid var(--border-subtle);
+}
+
+.dac-applications__icon {
+  display: flex;
+  flex: none;
+}
+
+.dac-applications__title {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-applications__text {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+@media (min-width: 768px) {
+  .dac-applications__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dac-applications__tile {
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+}

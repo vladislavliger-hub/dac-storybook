@@ -1,0 +1,87 @@
+/* Workshop CTA: panel with the gradient strip, H2, text and one primary button.
+   Figma 918:5323 (desktop), 918:5744 (mobile).
+   Mobile: the panel runs edge to edge and is the section (no white padding around it).
+   Tablet (not designed): the panel sits in the 8 column grid on a white section, text across the panel.
+   Desktop: the panel spans 12 columns and is a subgrid of the page grid, so with 64 px padding the
+   text ends on the line of column 8 (Figma: 760 px); the ornament fills the bottom right corner. */
+.dac-section.dac-workshop-cta {
+  padding-block: 0;
+}
+
+.dac-workshop-cta__panel {
+  position: relative;
+  overflow: hidden;
+  margin-inline: calc(-1 * var(--page-margin));
+  padding: calc(var(--space-2) + var(--space-6)) var(--page-margin) var(--space-7);
+  background-color: var(--surface-ground);
+  color: var(--text-primary);
+}
+
+/* Light mode (derived, not in Figma): sunken panel with ink text */
+.dac-workshop-cta--light .dac-workshop-cta__panel {
+  --surface-ground: var(--color-surface-2);
+}
+
+.dac-workshop-cta .dac-workshop-cta__strip {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+}
+
+.dac-workshop-cta__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+/* The heading molecule is the text block here; the panel sets the spacing */
+.dac-workshop-cta__content .dac-section-heading {
+  margin-block-end: 0;
+}
+
+.dac-workshop-cta__ornament {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .dac-section.dac-workshop-cta {
+    padding-block: var(--section-pad);
+  }
+
+  .dac-workshop-cta__panel {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+    margin-inline: 0;
+    padding: calc(var(--space-2) + var(--space-7)) var(--space-7) var(--space-7);
+  }
+
+  .dac-workshop-cta__content {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-workshop-cta__panel {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+    padding: calc(var(--space-2) + var(--space-8)) var(--space-8) var(--space-8);
+  }
+
+  .dac-workshop-cta__content {
+    grid-column: 1 / span 8;
+  }
+
+  /* DAC ornament (white at 16% in the file), 420 px, anchored past the bottom right corner */
+  .dac-workshop-cta__ornament {
+    display: block;
+    position: absolute;
+    inset-inline-end: calc(-1 * (var(--space-9) + var(--space-3)));              /* -108 px */
+    inset-block-end: calc(-1 * (var(--space-9) + var(--space-6) + var(--space-2))); /* -136 px */
+    max-width: none;
+    pointer-events: none;
+  }
+}

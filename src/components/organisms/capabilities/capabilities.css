@@ -1,0 +1,64 @@
+/* Capabilities (Figma 918:5199 desktop, 918:5636 mobile).
+   Split heading in columns 1 to 4, ruled list in columns 5 to 12 on desktop.
+   Each row is its own small column grid with the page gutter, so the photo
+   starts and ends on column lines: 2 of 4 columns (mobile), 3 of 8 (tablet),
+   2 of 8 (desktop, the list spans 8 page columns). */
+
+.dac-capabilities__list {
+  --col-lg: 5 / -1;
+  display: flex;
+  flex-direction: column;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.dac-capabilities__item {
+  --_cols: 4;
+  --_photo-span: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: center;
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.dac-capabilities__photo {
+  grid-column: 1 / span var(--_photo-span);
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.dac-capabilities__title {
+  grid-column: calc(var(--_photo-span) + 1) / -1;
+  color: var(--text-primary);
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-capabilities__item--text-only .dac-capabilities__title {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .dac-capabilities__item {
+    --_cols: 8;
+    --_photo-span: 3;
+    column-gap: var(--grid-gutter);
+    padding-block: var(--space-5);
+  }
+
+  .dac-capabilities__title {
+    font-size: var(--fs-h4);
+    line-height: var(--lh-h4);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-capabilities__item {
+    --_photo-span: 2;
+  }
+}

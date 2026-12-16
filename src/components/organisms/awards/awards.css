@@ -1,0 +1,65 @@
+/* Awards: hairline and a row of awards (logo, name, issuer). Figma 918:5332 (desktop), 918:5752 (mobile).
+   Mobile: 2 per row, no hairline (Figma). Tablet: 2 per row (4 columns each), with the hairline.
+   Desktop: 5 equal columns between the first and the last grid line (Figma). */
+.dac-awards .dac-awards__divider {
+  display: none;
+}
+
+.dac-awards__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-awards__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-primary);
+}
+
+.dac-awards__logo {
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--space-6) + var(--space-1)); /* 36 px */
+  object-fit: contain;
+  object-position: left center;
+}
+
+.dac-awards__title {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  font-weight: var(--fw-bold);
+}
+
+.dac-awards__issuer {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+@media (min-width: 768px) {
+  /* After another white section the hairline is the separator, so the block joins it
+     without extra top padding (Figma: the awards follow the Workshop CTA section). */
+  .dac-section:not(.dac-section--sunken, .dac-section--dark) + .dac-awards--divider {
+    padding-block-start: 0;
+  }
+
+  .dac-awards .dac-awards__divider {
+    display: block;
+    margin-block-end: var(--space-6);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-awards .dac-awards__divider {
+    margin-block-end: var(--space-7);
+  }
+
+  .dac-awards__list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,63 @@
+/* Certificates: hairline and a row of badges. Figma 918:5277 (desktop), 918:5705 (mobile).
+   Mobile: 3 per row, every badge in a 96 x 96 box (object-fit: contain), rows spread edge to edge.
+   Tablet and desktop: one row from the first to the last column, badges 96 px wide at their
+   natural height, vertically centred. */
+.dac-certificates {
+  --_badge: var(--space-9); /* 96 px */
+}
+
+/* After another white section the hairline is the separator, so the block joins it
+   without extra top padding (Figma: the badges follow the Team section). */
+.dac-section:not(.dac-section--sunken, .dac-section--dark) + .dac-certificates--divider {
+  padding-block-start: 0;
+}
+
+.dac-certificates .dac-certificates__divider {
+  margin-block-end: var(--space-5);
+}
+
+.dac-certificates__list {
+  display: grid;
+  grid-template-columns: repeat(3, var(--_badge));
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-certificates__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_badge);
+}
+
+.dac-certificates__badge {
+  width: var(--_badge);
+  height: var(--_badge);
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .dac-certificates .dac-certificates__divider {
+    margin-block-end: var(--space-6);
+  }
+
+  .dac-certificates__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .dac-certificates__badge {
+    height: auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-certificates .dac-certificates__divider {
+    margin-block-end: var(--space-7);
+  }
+}

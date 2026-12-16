@@ -1,0 +1,49 @@
+/* AI image label, WORK IN PROGRESS (not in Figma, design not final).
+   Solid ink chip with white 13 px text in the bottom-left corner of an image: readable on any
+   photo (13.6:1), with a faint white hairline so it stays visible on dark photos.
+   Corners 4 px like tags. Switch all labels off in CSS: --dac-ai-label-display: none. */
+
+.dac-ai-label {
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  inset-block-end: var(--space-3);
+  z-index: 1;
+  display: var(--dac-ai-label-display, inline-flex);
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--color-white) 24%, transparent);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.dac-ai-label .dac-icon {
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  .dac-ai-label {
+    inset-inline-start: var(--space-4);
+    inset-block-end: var(--space-4);
+  }
+}
+
+/* Image frame with the label (images outside the hero) */
+.dac-ai-image {
+  position: relative;
+  aspect-ratio: var(--_ratio, 1200 / 680);
+  margin: 0;
+  overflow: hidden;
+}
+
+.dac-ai-image__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

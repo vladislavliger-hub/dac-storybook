@@ -1,0 +1,121 @@
+/* Webinar: title and a video still with a play button. Figma 918:5355 (desktop), 918:5776 (mobile).
+   Desktop: title in columns 1 to 4 (section heading, split), video in columns 5 to 12 at 16:9.
+   Tablet (not designed) and mobile: title above, video full width.
+   The ink scrim only darkens the still for the play button and caption (Figma: 45% mobile,
+   65% desktop); it is not a color tint. */
+.dac-webinar__video {
+  --col-lg: 5 / -1;
+  --_scrim: 45%;
+  --_play: calc(var(--space-8) + var(--space-2)); /* 72 px */
+  --_inset: var(--space-4);
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-ink);
+}
+
+/* The whole still is the play button */
+.dac-webinar__player {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dac-webinar__player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-ink) var(--_scrim), transparent);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.dac-webinar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* White circle with the play triangle, optically centred (triangle 29% of the circle, nudged 1/16 right) */
+.dac-webinar__play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_play);
+  height: var(--_play);
+  padding-inline-start: calc(var(--_play) / 16);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  transform: translate(-50%, -50%);
+}
+
+.dac-webinar__play-icon {
+  width: calc(var(--_play) * 0.2917);
+  height: auto;
+}
+
+.dac-webinar__caption {
+  position: absolute;
+  inset-inline-start: var(--_inset);
+  inset-block-end: var(--_inset);
+  z-index: 2;
+  color: var(--color-white);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-webinar__link {
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+
+.dac-webinar__link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Hover: lighter scrim (works without motion) */
+.dac-webinar__player:hover::after {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dac-webinar__play {
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  .dac-webinar__player:hover .dac-webinar__play {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  .dac-webinar__player:active .dac-webinar__play {
+    transform: translate(-50%, -50%) scale(var(--motion-press-scale));
+  }
+}
+
+@media (min-width: 768px) {
+  .dac-webinar__video {
+    --_scrim: 65%;
+    --_play: var(--space-9); /* 96 px */
+    --_inset: var(--space-5);
+  }
+}
+
+@media (forced-colors: active) {
+  .dac-webinar__play {
+    border: 1px solid ButtonText;
+  }
+}

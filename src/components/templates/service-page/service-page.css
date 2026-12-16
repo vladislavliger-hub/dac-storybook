@@ -1,0 +1,8 @@
+.dac-page {
+  min-height: 100vh;
+  background: var(--color-surface);
+}
+
+.dac-page__main {
+  display: block;
+}

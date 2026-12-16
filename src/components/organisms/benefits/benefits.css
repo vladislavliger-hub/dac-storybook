@@ -1,0 +1,91 @@
+/* Benefits: H2 and benefit tiles. Figma 918:5168 (desktop), 918:5610 (mobile).
+   split (Figma): heading in columns 1 to 4, tiles 2 per row in columns 5 to 12.
+   stacked: heading above, tiles 3 per row on desktop. Tablet 2 per row, mobile 1 per row.
+   With 2 per row an odd last tile spans the whole row (Figma: "You own the IP"). */
+
+/* Two sunken sections in a row read as one band (Figma: Devices, then Benefits):
+   the bottom padding of the section before is the gap. */
+.dac-section--sunken + .dac-benefits.dac-section--sunken {
+  padding-block-start: 0;
+}
+
+.dac-benefits__list {
+  --col-lg: 5 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-benefits--stacked .dac-benefits__list {
+  --col-lg: 1 / -1;
+}
+
+.dac-benefits__item {
+  display: flex;
+  min-width: 0;
+}
+
+.dac-benefit-card {
+  --_tile-ground: var(--color-surface);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-none);
+  background-color: var(--_tile-ground);
+  color: var(--color-ink);
+}
+
+.dac-benefits--light .dac-benefit-card {
+  --_tile-ground: var(--color-surface-2);
+}
+
+/* Line icon, 32 px, 2 px stroke. Cool Blue as in Figma (3.6:1 on white, above the 3:1 needed for graphics). */
+.dac-benefit-card__icon {
+  display: flex;
+  color: var(--color-cool-blue);
+}
+
+.dac-benefit-card__title {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-benefit-card__text {
+  max-width: 75ch;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* Tablet: 2 per row; an odd last tile spans the row */
+@media (min-width: 768px) {
+  .dac-benefits__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dac-benefits__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-benefit-card {
+    padding: var(--space-6);
+  }
+
+  /* stacked: 3 per row (4 of 12 columns each), no spanning */
+  .dac-benefits--stacked .dac-benefits__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dac-benefits--stacked .dac-benefits__item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}

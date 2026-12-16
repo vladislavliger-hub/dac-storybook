@@ -1,0 +1,104 @@
+/* Team (Figma 918:5249 desktop, 918:5679 mobile).
+   Desktop: 2 x 2 horizontal person cards, each 6 columns wide, portrait on the left (3/8 of the card).
+   Tablet: 1 card per row, still horizontal, so the bio keeps about 50 characters per line
+   (2 per row would leave about 20).
+   Mobile: cards stacked, portrait on top.
+   The name sits on the photo over a neutral ink fade at the bottom edge (legibility, AA),
+   not a color tint. Cards are flat panels: sharp corners, no shadow, not links. */
+
+.dac-team__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+}
+
+.dac-team__card {
+  --_card-ground: var(--color-surface-2);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--_card-ground);
+  color: var(--color-ink);
+}
+
+.dac-team--sunken .dac-team__card {
+  --_card-ground: var(--color-surface);
+}
+
+.dac-team__photo {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 6 / 5;
+  padding: var(--space-4);
+  overflow: hidden;
+  background-color: var(--color-ink);
+}
+
+.dac-team__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--_focus, 50% 50%);
+}
+
+/* Neutral ink fade behind the name, bottom 60% only (Figma "Photo · name on photo") */
+.dac-team__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 40%,
+    color-mix(in srgb, var(--color-ink) 85%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+.dac-team__name {
+  position: relative;
+  z-index: 1;
+  color: var(--color-white);
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-team__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.dac-team__bio {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* The link sits at the bottom of the card when the photo is taller than the bio */
+.dac-team__link {
+  margin-block-start: auto;
+}
+
+@media (min-width: 768px) {
+  .dac-team__card {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  }
+
+  .dac-team__photo {
+    aspect-ratio: auto;
+    min-height: calc(3 * var(--space-9));
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-team__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

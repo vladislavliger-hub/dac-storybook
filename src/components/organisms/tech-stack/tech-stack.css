@@ -1,0 +1,138 @@
+/* Tech stack (Figma 918:5375 desktop, 918:5794 mobile).
+   A table of categories separated by hairlines. Each row is a grid with the page columns:
+   Mobile (4): category, logos, other tools stacked.
+   Tablet (8): category in columns 1 to 3; logos, then other tools in columns 4 to 8.
+   Desktop (12): category 1 to 4, logos 5 to 8, other tools 9 to 12.
+   Logos sit in equal fixed boxes (white, no outline), in color. Rows are not interactive. */
+
+.dac-tech-stack__table {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.dac-tech-stack__row {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: var(--space-3);
+  align-items: start;
+  padding-block: var(--space-5);
+  border-block-start: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.dac-tech-stack__row > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Category: icon and title */
+.dac-tech-stack__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dac-tech-stack__icon {
+  display: flex;
+  flex: none;
+}
+
+.dac-tech-stack__title {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-heading);
+}
+
+/* Main tools: 3 equal fixed boxes */
+.dac-tech-stack__logos {
+  --_box-h: var(--space-8);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-tech-stack__logo {
+  position: relative;
+  height: var(--_box-h);
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+/* Logo size comes from the data (percent of the box), centred; contain keeps the ratio */
+.dac-tech-stack__logo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--logo-w, 80%);
+  height: var(--logo-h, 50%);
+  max-width: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+/* Other tools: one run of text separated by middle dots.
+   The space before the dot is non-breaking, so a line never starts with a dot. */
+.dac-tech-stack__others {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-tech-stack__other {
+  display: inline;
+}
+
+.dac-tech-stack__other:not(:last-child)::after {
+  content: "\00a0\00b7\0020";
+  content: "\00a0\00b7\0020" / "";
+}
+
+@media (min-width: 768px) {
+  .dac-tech-stack__row {
+    row-gap: var(--space-4);
+  }
+
+  .dac-tech-stack__head {
+    grid-column: 1 / span 3;
+    grid-row: 1 / span 2;
+  }
+
+  .dac-tech-stack__logos,
+  .dac-tech-stack__others {
+    grid-column: 4 / -1;
+  }
+
+  .dac-tech-stack__logos {
+    --_box-h: calc(var(--space-8) + var(--space-2));
+  }
+
+  .dac-tech-stack__title {
+    font-size: var(--fs-h4);
+    line-height: var(--lh-h4);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-tech-stack__head {
+    grid-column: 1 / span 4;
+    grid-row: auto;
+  }
+
+  .dac-tech-stack__logos {
+    grid-column: 5 / span 4;
+  }
+
+  .dac-tech-stack__others {
+    grid-column: 9 / span 4;
+  }
+}

@@ -1,0 +1,60 @@
+/* Case study highlight (Figma 918:5213 desktop, 918:5648 mobile).
+   Desktop: text in columns 1 to 5, column 6 empty, photo from column 7, vertically centred.
+   Tablet: text in 6 of 8 columns (line length), photo below across all 8 columns.
+   Mobile: text, then the photo bleeds to both screen edges and to the bottom of the panel.
+   The photo keeps its natural ratio (width and height attributes, height auto): never cropped. */
+
+.dac-case-study__text {
+  --col-md: 1 / span 6;
+  --col-lg: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+/* The heading sits inside the text column here, so the column gap does the spacing. */
+.dac-case-study__heading {
+  margin-block-end: 0;
+}
+
+.dac-case-study__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 75ch;
+  color: var(--text-primary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-case-study__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-block-start: var(--space-2);
+}
+
+.dac-case-study__media {
+  --col-lg: 7 / -1;
+  margin-block: var(--heading-gap) calc(-1 * var(--section-pad));
+  margin-inline: calc(-1 * var(--page-margin));
+}
+
+.dac-case-study__image {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .dac-case-study__media {
+    margin: var(--heading-gap) 0 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-case-study__media {
+    align-self: center;
+    margin: 0;
+  }
+}

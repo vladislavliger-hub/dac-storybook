@@ -1,0 +1,60 @@
+/* Site header, WORK IN PROGRESS placeholder. White bar of the navbar (Figma 918:5067, 918:5552):
+   logo left, call to action right, a dashed work in progress note in between (desktop and tablet)
+   or below (mobile). No menu, no mega menu, no burger: they are not designed yet. */
+
+.dac-site-header {
+  --logo-height: var(--space-6);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.dac-site-header__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-2);
+}
+
+.dac-site-header__logo {
+  display: flex;
+  flex: none;
+}
+
+.dac-site-header__cta {
+  flex: none;
+}
+
+.dac-site-header__wip {
+  display: flex;
+  flex: 1 1 100%;
+  order: 3;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px dashed var(--color-muted);
+  color: var(--color-ink-soft);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-site-header__wip .dac-icon {
+  flex: none;
+}
+
+/* Desktop only: the note fits between logo and CTA. On tablet it stays on its own row,
+   so the CTA never wraps under the logo. */
+@media (min-width: 1280px) {
+  .dac-site-header__wip {
+    flex: 0 1 auto;
+    order: 0;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-site-header__bar {
+    padding-block: var(--space-3);
+  }
+}

@@ -1,0 +1,120 @@
+/* Hero / Service (Figma 969:1164, mobile 918:5558).
+   Dark ground, gradient strip on top (.dac-section--strip), no section padding: the image
+   touches the strip and the stats divider. Photos get no tint or overlay.
+   The image bleeds from its column line to the edge of the screen. The bleed is the space
+   between the container's content box and the section edge:
+   max(page margin, (section width - content width) / 2), measured with container query units. */
+
+.dac-section.dac-hero {
+  --_bleed: max(var(--page-margin), (100cqw - var(--content-max)) / 2);
+  container-type: inline-size;
+  padding-block: 0;
+  overflow-x: clip;
+}
+
+/* Photo: keep the subject (eye and phone, right half) in view when the slot crops it */
+.dac-hero--photo {
+  --_focus: 63% 50%;
+}
+
+/* Text: eyebrow, H1, description, button */
+.dac-hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding-block: var(--section-pad) var(--space-6);
+}
+
+.dac-hero__title {
+  max-width: 100%;
+}
+
+.dac-hero__description {
+  max-width: 75ch;
+  color: var(--text-secondary);
+}
+
+/* Image: cover ratio 1200 x 680 at least; full width on mobile and tablet */
+.dac-hero__media {
+  position: relative;
+  margin: 0 calc(-1 * var(--_bleed));
+  overflow: hidden;
+  background-color: var(--color-ink);
+}
+
+.dac-hero__media::before {
+  content: "";
+  display: block;
+  padding-top: calc(680 / 1200 * 100%);
+}
+
+.dac-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--_focus, 50% 50%);
+}
+
+/* Stats row (content full): hairline divider across the whole screen */
+.dac-hero__stats-band {
+  border-top: 1px solid var(--border-subtle);
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.dac-hero__stats {
+  row-gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .dac-hero__text {
+    --col-md: 1 / span 6;
+    gap: var(--space-6);
+    padding-block: var(--section-pad) var(--space-7);
+  }
+
+  /* Stats in a row: 2 stats take 4 columns each */
+  .dac-hero__stat {
+    --col-md: span 4;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Text in columns 1 to 5, centred on the image; column 6 stays empty */
+  .dac-hero__text {
+    --col-lg: 1 / span 5;
+    align-self: center;
+    padding-block: var(--space-8);
+  }
+
+  /* The H1 may run into the gutter after column 5 (as in Figma, text frame 518 px),
+     so "Custom AI Eye Tracking" stays on one line. Column 6 still keeps it off the image. */
+  .dac-hero__title {
+    max-width: none;
+    margin-right: calc(-1 * var(--grid-gutter));
+  }
+
+  /* Image from column 7 to the right edge of the screen. It stretches to the text height
+     (content full crops about 24% of the width); content short keeps the cover ratio. */
+  .dac-hero__media {
+    --col-lg: 7 / -1;
+    margin: 0 calc(-1 * var(--_bleed)) 0 0;
+  }
+
+  .dac-hero__stats-band {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  /* Second stat starts on column 7 */
+  .dac-hero__stat {
+    --col-lg: span 6;
+  }
+
+  /* Three stats: 4 columns each */
+  .dac-hero__stat:first-child:nth-last-child(n + 3),
+  .dac-hero__stat:first-child:nth-last-child(n + 3) ~ .dac-hero__stat {
+    --col-lg: span 4;
+  }
+}

@@ -1,0 +1,151 @@
+/* Devices: device cards with a color photo (it shows the heatmap), label and title.
+   Figma 918:5148 (desktop), 918:5591 (mobile). No color overlay on the photos. */
+.dac-devices__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-devices__item {
+  display: flex;
+  min-width: 0;
+}
+
+/* Card: photo on the left half (4:3), text on the right half, ornament in the corner */
+.dac-device-card {
+  --_card-ground: var(--color-surface);
+  --_ornament-size: calc(var(--space-9) + var(--space-1)); /* 100 px */
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--radius-none);
+  background-color: var(--_card-ground);
+  color: var(--color-ink);
+}
+
+.dac-devices--light .dac-device-card {
+  --_card-ground: var(--color-surface-2);
+}
+
+.dac-device-card__media {
+  position: relative;
+  align-self: stretch;
+  aspect-ratio: 4 / 3;
+}
+
+.dac-device-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dac-device-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.dac-device-card__label {
+  color: var(--color-ink);
+}
+
+.dac-device-card__title {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-heading);
+}
+
+/* Brand particle, 10% grey, partly outside the card (clipped) and behind the text */
+.dac-device-card__ornament {
+  position: absolute;
+  right: calc(var(--_ornament-size) * -0.37);
+  bottom: calc(var(--_ornament-size) * -0.37);
+  z-index: -1;
+  width: var(--_ornament-size);
+  height: var(--_ornament-size);
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Card with a link: the title link covers the whole card */
+.dac-device-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dac-device-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.dac-device-card--link {
+  outline: 1px solid var(--border-subtle);
+  outline-offset: -1px;
+  transition: outline-color var(--duration-fast) var(--ease-standard);
+}
+
+.dac-device-card--link:hover {
+  outline-color: var(--color-ink-soft);
+}
+
+.dac-device-card__link:focus-visible {
+  outline: none;
+}
+
+.dac-device-card--link:has(.dac-device-card__link:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dac-device-card--link {
+    transition:
+      outline-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+
+  .dac-device-card--link:hover {
+    transform: translateY(var(--motion-lift));
+  }
+}
+
+/* Tablet: 2 per row (4 of 8 columns each) */
+@media (min-width: 768px) {
+  .dac-devices__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop: 3 per row (4 of 12 columns each) */
+@media (min-width: 1280px) {
+  .dac-devices__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dac-device-card {
+    --_ornament-size: calc(var(--space-9) + var(--space-5)); /* 120 px */
+  }
+
+  .dac-device-card__body {
+    padding: var(--space-5);
+  }
+}
+
+@media (forced-colors: active) {
+  .dac-device-card {
+    outline: 1px solid CanvasText;
+  }
+}

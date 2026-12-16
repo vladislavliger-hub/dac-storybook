@@ -1,0 +1,147 @@
+/* Expert (Figma 918:5364 desktop, 918:5783 mobile).
+   A white card on the sunken ground, sharp corners, no shadow. The card is a grid with the
+   page columns (4 / 8 / 12), so the portrait and the text start on the page column lines.
+   Mobile: square portrait in columns 1 to 2, the name in columns 3 to 4, text below.
+   Tablet: portrait in columns 1 to 3, text in columns 4 to 8.
+   Desktop: portrait in columns 1 to 3, text in columns 4 to 12.
+   The portrait has no color overlay or tint. */
+
+.dac-expert__card {
+  --_card: var(--color-surface);
+  --_pad: var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: start;
+  padding-block-end: var(--space-6);
+  background-color: var(--_card);
+  color: var(--color-ink);
+}
+
+/* On a white section the card needs its own ground */
+.dac-expert--on-default .dac-expert__card {
+  --_card: var(--color-surface-2);
+}
+
+/* Right after a section with the same ground (Figma: after the Webinar block) */
+.dac-expert--joined {
+  padding-block-start: 0;
+}
+
+.dac-expert__photo {
+  position: relative;
+  grid-column: 1 / span 2;
+  grid-row: 1;
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--color-surface-3);
+}
+
+.dac-expert__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* Name and role: one eyebrow line, no marker */
+.dac-expert__person {
+  grid-column: 3 / -1;
+  grid-row: 1;
+  align-self: center;
+  padding-inline-end: var(--space-4);
+  color: var(--color-ink);
+}
+
+.dac-expert__title,
+.dac-expert__text,
+.dac-expert__actions {
+  grid-column: 1 / -1;
+  padding-inline: var(--_pad);
+}
+
+.dac-expert__title {
+  margin-block-start: var(--space-5);
+}
+
+.dac-expert__text {
+  max-width: 75ch;
+  margin-block-start: var(--space-4);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-expert__actions {
+  margin-block-start: var(--space-5);
+}
+
+/* Without a portrait: the name line opens the card */
+.dac-expert__card--no-photo {
+  padding-block-start: var(--space-6);
+}
+
+.dac-expert__card--no-photo .dac-expert__person {
+  grid-column: 1 / -1;
+  padding-inline: var(--_pad);
+}
+
+@media (min-width: 768px) {
+  .dac-expert__card {
+    --_pad: var(--space-6);
+    padding-block-end: 0;
+  }
+
+  .dac-expert__photo {
+    grid-column: 1 / span 3;
+    grid-row: 1 / span 4;
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+
+  .dac-expert__person,
+  .dac-expert__title,
+  .dac-expert__text,
+  .dac-expert__actions {
+    grid-column: 4 / -1;
+    padding-inline: 0 var(--_pad);
+  }
+
+  .dac-expert__person {
+    grid-row: 1;
+    align-self: start;
+    padding-block-start: var(--_pad);
+  }
+
+  .dac-expert__title {
+    grid-row: 2;
+    margin-block-start: var(--space-4);
+  }
+
+  .dac-expert__text {
+    grid-row: 3;
+  }
+
+  .dac-expert__actions {
+    grid-row: 4;
+    margin-block-start: var(--space-5);
+    padding-block-end: var(--_pad);
+  }
+
+  .dac-expert__card--no-photo {
+    padding-block-start: 0;
+  }
+
+  .dac-expert__card--no-photo :is(.dac-expert__person, .dac-expert__title, .dac-expert__text, .dac-expert__actions) {
+    grid-column: 1 / -1;
+    padding-inline: var(--_pad);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-expert__card {
+    --_pad: var(--space-7);
+  }
+}

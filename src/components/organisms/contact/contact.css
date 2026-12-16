@@ -1,0 +1,73 @@
+/* Contact (Figma 918:5463 desktop, 918:5881 mobile).
+   Split heading in columns 1 to 4, the form panel in columns 5 to 12 on desktop.
+   Tablet and mobile: heading above, panel full width. White panel on the sunken ground,
+   sharp corners, no shadow. Fields: 2 per row from tablet up, 1 per row on mobile. */
+
+/* Figma uses #7A7A7A for the email line, which is 4.1:1 on #F6F6F7 (below AA for 17 px text) */
+.dac-contact__intro .dac-section-heading__lead {
+  color: var(--text-secondary);
+}
+
+.dac-contact__email {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  border-radius: var(--radius-sm);
+}
+
+.dac-contact__email:hover {
+  text-decoration-thickness: 2px;
+}
+
+.dac-contact__panel {
+  --col-lg: 5 / -1;
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.dac-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dac-contact__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.dac-contact__actions {
+  padding-block-start: var(--space-2);
+}
+
+/* Full-width submit on mobile (Figma 918:5902) */
+.dac-contact__submit {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .dac-contact__panel {
+    padding: var(--space-6);
+  }
+
+  .dac-contact__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dac-contact__field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .dac-contact__submit {
+    width: auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-contact__actions {
+    padding-block-start: var(--space-3);
+  }
+}

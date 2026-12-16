@@ -25,6 +25,7 @@ export default defineMain({
         "Molecules",
         ["Section heading", "Stat", "Breadcrumb", "Form field", "*"],
         "Organisms",
+        ["Hero", "Intro", "Trusted by", "Devices", "Benefits", "Capabilities", "Case study", "Applications", "Team", "Certificates", "Process", "Workshop CTA", "Awards", "Webinar", "Expert", "Tech stack", "Contact", "Footer", "Header (WIP)", "AI image label (WIP)", "*"],
         "Templates",
         "Pages",
         "*",

@@ -1,0 +1,115 @@
+/* Process: intro and step cards. Figma 918:5286 (desktop), 918:5715 (mobile).
+   Desktop: intro in columns 1 to 4, cards in columns 5 to 12. Every card is a subgrid of the
+   page grid, so the head sits in the first 3 of its columns and the text starts on a column line
+   (Figma: head 260 px, text 476 px at 1440).
+   Tablet (not designed): intro above, cards across 8 columns with the same head / text split.
+   Mobile: intro and cards stacked, card content in one column. */
+.dac-process {
+  --_card: var(--color-surface);
+}
+
+/* White ground: the cards take the sunken fill instead */
+.dac-process--light {
+  --_card: var(--color-surface-2);
+}
+
+.dac-process__intro {
+  --col-lg: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-block-end: var(--heading-gap);
+  color: var(--text-primary);
+}
+
+/* The heading molecule sits inside the intro column here, so the column sets the spacing */
+.dac-process__intro .dac-section-heading {
+  margin-block-end: 0;
+}
+
+/* P big; bold on mobile where it is 18 px (Figma mobile uses the H5 weight) */
+.dac-process__subtitle {
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+  font-weight: var(--fw-bold);
+}
+
+.dac-process__lead {
+  max-width: 75ch;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-process__steps {
+  --col-lg: 5 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-process__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--_card);
+  color: var(--text-primary);
+}
+
+.dac-process__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Lucide line icon, 24 px, Cool Blue as in Figma */
+.dac-process__icon {
+  display: flex;
+  color: var(--color-cool-blue);
+}
+
+.dac-process__text {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+@media (min-width: 768px) {
+  .dac-process__subtitle {
+    font-weight: var(--fw-regular);
+  }
+
+  .dac-process__steps {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+    row-gap: var(--space-4);
+  }
+
+  .dac-process__step {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+    align-items: start;
+    padding: var(--space-6);
+  }
+
+  .dac-process__head {
+    grid-column: 1 / span 3;
+  }
+
+  .dac-process__text {
+    grid-column: 4 / -1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-process__intro {
+    margin-block-end: 0;
+  }
+}
