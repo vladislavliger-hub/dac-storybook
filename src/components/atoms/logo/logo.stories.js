@@ -19,7 +19,7 @@ export default {
     docs: {
       description: {
         component:
-          "Brand logo from the style guide (`public/img/brand/`). 32 px high on mobile and tablet, 48 px on desktop; set `--logo-height` to change it. Never recolor the mark.",
+          "Brand logo from the style guide (`public/img/brand/`). 32 px high on mobile and tablet, 48 px on desktop; set `--logo-height` to change it. **The pattern inside the mark is always white** on every ground, never black or see-through. Never recolor the mark.",
       },
     },
   },
@@ -34,4 +34,10 @@ export const Light = {
 
 export const Mark = {
   args: { variant: "mark", label: "DAC.digital" },
+};
+
+export const MarkOnDark = {
+  name: "Mark (dark)",
+  args: { variant: "mark", label: "DAC.digital" },
+  decorators: [onDark],
 };

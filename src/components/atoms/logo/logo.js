@@ -10,6 +10,7 @@ const FILES = {
 
 /**
  * DAC.digital logo. Use the files as they are: do not recolor or redraw the mark.
+ * The pattern inside the mark is always white on every ground: each file has a white disc under it.
  *
  * @param {object} props
  * @param {"dark"|"light"|"mark"} [props.variant="dark"] dark logo for light grounds, light logo for dark grounds, or the icon mark

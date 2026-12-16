@@ -95,6 +95,14 @@ Rules:
 - Radius: pill for buttons, 8 px for form fields, 4 px for tags and checkboxes, **0 for cards, panels, sections and images**.
 - Elevation: no shadows on flat surfaces. Shadows only on dialogs, toasts, tooltips, and the button glow.
 
+## Logo
+
+- **The pattern inside the mark is always white**, on every ground: light, sunken grey, dark or a photo. It is never black, grey or see-through.
+- Use only the files in `public/img/brand/` through the `logo()` atom. Each file has a white disc under the pattern, so the mark looks the same everywhere.
+- `dark` logo on light grounds, `light` logo on dark grounds; the mark (gradient disc with the white pattern) does not change between them, only the word mark does.
+- Do not recolor, redraw, outline or add effects to the logo, and do not put the mark on the gradient.
+- When you export a new logo file from Figma, check the pattern is filled white before you add it.
+
 ## Imagery
 
 - **Cover ratio 1200 × 680** (about 1.76:1) for case study and blog covers and the hero image slot. Use `aspect-ratio: 1200 / 680` so covers go in without cropping; where a block forces another ratio, crop at most about 25% and protect the subject with `object-position`.
