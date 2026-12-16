@@ -1,0 +1,152 @@
+/* Global base styles: reset, body, type classes, focus, motion.
+   Requires src/tokens/index.css. */
+@import "./grid.css";
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--fs-p);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-p);
+  color: var(--text-primary);
+  background-color: var(--surface-ground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ol, ul {
+  margin: 0;
+}
+
+ol[class], ul[class] {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg, video, picture {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* Type classes (sizes switch per breakpoint in typography.css) */
+.dac-h1, .dac-h2, .dac-h3, .dac-h4 {
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+.dac-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.dac-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.dac-h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+
+.dac-h5 {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+}
+
+.dac-p-big {
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+  font-weight: var(--fw-regular);
+}
+
+.dac-p {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  font-weight: var(--fw-regular);
+}
+
+.dac-caption {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-regular);
+}
+
+.dac-label {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* Gradient highlight: one key phrase (1 to 3 words) in an H1 or H2 only */
+.dac-highlight {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (forced-colors: active) {
+  .dac-highlight {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Visually hidden but read by screen readers */
+.dac-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus: keyboard only, 2 px Cool Blue ring with offset */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Motion: smooth scrolling only when the user did not ask for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Scroll reveal, progressive enhancement.
+   Elements with [data-reveal] are hidden only after src/utils/reveal.js added
+   html.has-motion (JavaScript runs and reduced motion is off). Without
+   JavaScript they stay visible. */
+html.has-motion [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}

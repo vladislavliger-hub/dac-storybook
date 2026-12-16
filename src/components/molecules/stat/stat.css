@@ -1,0 +1,39 @@
+/* Stat: gradient icon, H3-size number, caption label. */
+.dac-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  color: var(--text-primary);
+}
+
+.dac-stat__icon {
+  display: flex;
+  flex: none;
+}
+
+.dac-stat__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.dac-stat__value {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+  white-space: nowrap;
+}
+
+.dac-stat__label {
+  max-width: 26ch;
+  color: var(--text-secondary);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-stat--dark {
+  --text-primary: var(--color-white);
+  --text-secondary: var(--color-faint);
+}

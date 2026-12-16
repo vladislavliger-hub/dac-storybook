@@ -1,0 +1,67 @@
+/* DAC.digital color tokens.
+   Source: the brand style guide (dac.design.system/tokens/colors.css), applied 1:1.
+   Website differences: focus ring is Cool Blue, deck-only gradients are not used,
+   semantic text and surface tokens switch with the color mode (see base.css). */
+:root {
+  /* Brand hues */
+  --color-orange: #FF5500;
+  --color-pink: #FF00FF;
+  --color-cool-blue: #1982FF;
+  --color-light-blue: #3CBEFF;
+  --color-turquoise: #00B9C3;
+  --color-ice-blue: #BEEBFF;
+  --color-grey: #2D2D2D;
+
+  /* Tints: base mixed toward white. Do not invent new tints. */
+  --color-orange-80: color-mix(in srgb, var(--color-orange) 80%, #fff);
+  --color-orange-60: color-mix(in srgb, var(--color-orange) 60%, #fff);
+  --color-orange-40: color-mix(in srgb, var(--color-orange) 40%, #fff);
+  --color-pink-80: color-mix(in srgb, var(--color-pink) 80%, #fff);
+  --color-pink-60: color-mix(in srgb, var(--color-pink) 60%, #fff);
+  --color-pink-40: color-mix(in srgb, var(--color-pink) 40%, #fff);
+  --color-cool-blue-80: color-mix(in srgb, var(--color-cool-blue) 80%, #fff);
+  --color-cool-blue-60: color-mix(in srgb, var(--color-cool-blue) 60%, #fff);
+  --color-cool-blue-40: color-mix(in srgb, var(--color-cool-blue) 40%, #fff);
+  --color-light-blue-80: color-mix(in srgb, var(--color-light-blue) 80%, #fff);
+  --color-light-blue-60: color-mix(in srgb, var(--color-light-blue) 60%, #fff);
+  --color-light-blue-40: color-mix(in srgb, var(--color-light-blue) 40%, #fff);
+  --color-turquoise-80: color-mix(in srgb, var(--color-turquoise) 80%, #fff);
+  --color-turquoise-60: color-mix(in srgb, var(--color-turquoise) 60%, #fff);
+  --color-turquoise-40: color-mix(in srgb, var(--color-turquoise) 40%, #fff);
+  --color-ice-blue-80: color-mix(in srgb, var(--color-ice-blue) 80%, #fff);
+  --color-ice-blue-60: color-mix(in srgb, var(--color-ice-blue) 60%, #fff);
+  --color-ice-blue-40: color-mix(in srgb, var(--color-ice-blue) 40%, #fff);
+  --color-grey-80: color-mix(in srgb, var(--color-grey) 80%, #fff);
+  --color-grey-60: color-mix(in srgb, var(--color-grey) 60%, #fff);
+  --color-grey-40: color-mix(in srgb, var(--color-grey) 40%, #fff);
+
+  /* Neutrals */
+  --color-ink: #2D2D2D;        /* text on light, dark panels */
+  --color-ink-soft: #4A4A4A;   /* secondary text on light, lines on dark */
+  --color-muted: #7A7A7A;      /* captions on light, control outlines */
+  --color-faint: #ABABAB;      /* secondary text on dark */
+  --color-line: #E4E4E4;       /* hairlines on light */
+  --color-surface: #FFFFFF;    /* page */
+  --color-surface-2: #F6F6F7;  /* sunken sections, form fields */
+  --color-surface-3: #EDEDEF;  /* disabled fills */
+  --color-white: #FFFFFF;
+
+  /* Accents */
+  --color-coral: #FF3F44;      /* button glow, error outline */
+
+  /* The brand gradient: an accent, never a background for text */
+  --gradient-brand-start: #FF5308;
+  --gradient-brand-end: #FF27B8;
+  --gradient-brand: linear-gradient(120deg, var(--gradient-brand-start) 0%, var(--gradient-brand-end) 100%);
+
+  /* Focus */
+  --focus-color: var(--color-cool-blue);
+
+  /* Semantic tokens for the light mode (dark values are set in base.css) */
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-soft);
+  --text-muted: var(--color-muted);
+  --surface-ground: var(--color-surface);
+  --border-subtle: var(--color-line);
+  --border-strong: var(--color-ink);
+}

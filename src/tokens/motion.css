@@ -1,0 +1,27 @@
+/* DAC.digital motion tokens. See docs/motion.md.
+   With prefers-reduced-motion: reduce, the movement tokens collapse so that
+   hover and press change color only. */
+:root {
+  --duration-fast: 120ms;  /* color, opacity */
+  --duration-base: 180ms;  /* glow, arrow shift, small moves */
+  --duration-slow: 320ms;  /* reveals, panels */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  --motion-arrow-shift: 4px;  /* button and link arrow on hover */
+  --motion-press-scale: 0.97; /* primary button press */
+  --motion-lift: -2px;        /* card with a link on hover */
+  --motion-reveal-distance: 16px;
+  --motion-reveal-stagger: 60ms;
+  --motion-spin: 0.8s;        /* loading spinner, one turn */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-arrow-shift: 0px;
+    --motion-press-scale: 1;
+    --motion-lift: 0px;
+    --motion-reveal-distance: 0px;
+    --motion-spin: 2.4s;
+  }
+}

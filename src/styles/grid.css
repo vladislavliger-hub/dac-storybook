@@ -1,0 +1,71 @@
+/* Layout utilities: container, column grid and sections.
+   Imported by base.css. See docs/foundations.md, section Grid and breakpoints.
+
+   Placing an item on the grid:
+   every direct child of .dac-grid spans all columns by default. Set the column
+   lines per breakpoint with custom properties (mobile, tablet, desktop):
+     --col     (all breakpoints)       e.g. 1 / -1
+     --col-md  (768 px and wider)      e.g. 1 / span 4
+     --col-lg  (1280 px and wider)     e.g. 7 / span 6
+   in a component stylesheet (.dac-hero__media { --col-lg: 7 / -1; })
+   or inline (style="--col-lg: 1 / span 5"). */
+
+.dac-container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.dac-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+}
+
+.dac-grid > * {
+  grid-column: var(--col, 1 / -1);
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .dac-grid > * {
+    grid-column: var(--col-md, var(--col, 1 / -1));
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-grid > * {
+    grid-column: var(--col-lg, var(--col-md, var(--col, 1 / -1)));
+  }
+}
+
+/* Sections: full-bleed background, vertical rhythm from tokens */
+.dac-section {
+  padding-block: var(--section-pad);
+  background-color: var(--surface-ground);
+  color: var(--text-primary);
+}
+
+.dac-section--sunken {
+  --surface-ground: var(--color-surface-2);
+}
+
+/* Dark color mode. Also usable on any wrapper with .dac-theme-dark. */
+.dac-section--dark,
+.dac-theme-dark {
+  --text-primary: var(--color-white);
+  --text-secondary: var(--color-faint);
+  --text-muted: var(--color-faint);
+  --surface-ground: var(--color-ink);
+  --border-subtle: var(--color-ink-soft);
+  --border-strong: var(--color-white);
+  background-color: var(--surface-ground);
+  color: var(--text-primary);
+}
+
+/* Optional gradient strip on the top edge of the hero and dark panels */
+.dac-section--strip {
+  border-top: var(--space-2) solid transparent;
+  border-image: var(--gradient-brand) 1;
+}

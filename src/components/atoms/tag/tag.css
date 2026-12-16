@@ -1,0 +1,18 @@
+/* Tag: 4 px radius, hairline outline, works on white, sunken and dark grounds. */
+.dac-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-soft);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.dac-tag--dark {
+  border-color: var(--color-ink-soft);
+  color: var(--color-line);
+}

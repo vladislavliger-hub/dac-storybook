@@ -1,0 +1,36 @@
+/* DAC.digital grid and section rhythm.
+   Breakpoints (media queries cannot read custom properties, so they are written as numbers):
+   mobile below 768 px, tablet 768 to 1279 px, desktop 1280 px and wider.
+   Design frames: 390, 768, 1440. See docs/foundations.md, section Grid and breakpoints. */
+:root {
+  --bp-tablet: 768px;   /* reference only */
+  --bp-desktop: 1280px; /* reference only */
+
+  --grid-cols: 4;
+  --grid-gutter: 16px;
+  --page-margin: 16px;
+  --content-max: 1248px; /* 12 columns of 82 px + 11 gutters of 24 px */
+
+  --section-pad: 48px;   /* top and bottom padding of a section */
+  --heading-gap: 32px;   /* section heading to content */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-cols: 8;
+    --grid-gutter: 24px;
+    --page-margin: 32px;
+    --section-pad: 64px;
+    --heading-gap: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --grid-cols: 12;
+    --grid-gutter: 24px;
+    --page-margin: clamp(32px, 6.667vw, 96px); /* 96 px at 1440 */
+    --section-pad: 96px;
+    --heading-gap: 48px;
+  }
+}

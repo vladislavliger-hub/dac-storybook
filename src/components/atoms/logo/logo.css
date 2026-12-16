@@ -1,0 +1,16 @@
+/* Logo: scaled by height; override with --logo-height on the element or a parent. */
+.dac-logo {
+  display: block;
+  width: auto;
+  height: var(--logo-height, var(--space-6));
+}
+
+@media (min-width: 1280px) {
+  .dac-logo {
+    height: var(--logo-height, var(--space-7));
+  }
+}
+
+.dac-logo-link {
+  display: inline-block;
+}

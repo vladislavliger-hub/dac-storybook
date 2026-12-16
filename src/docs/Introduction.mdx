@@ -1,0 +1,72 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# DAC.digital components
+
+The building blocks of the new DAC.digital website, written in plain HTML and CSS on shared design tokens. This Storybook is the code handoff for the Astro build: every component here can be copied into the site as it is.
+
+- **Stack**: Storybook (`@storybook/html-vite`), plain ES modules and CSS, Nunito Sans (self-hosted), Lucide icons, Motion for scroll reveals.
+- **Source of truth**: the rules in [Docs](?path=/docs/docs-decisions--docs) and the approved Figma file (Eye Tracking service page). Text is copied from Figma verbatim.
+- **Proof of concept**: the Eye Tracking service page. Its sections are the reference for every other page.
+
+## How it is organised
+
+Components follow atomic design. Each level only uses the levels above it in this list.
+
+<table>
+  <thead>
+    <tr><th>Level</th><th>What it holds</th><th>Examples</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Foundations</strong></td><td>tokens and rules</td><td>colors, typography, spacing, grid, gradient, icons, motion</td></tr>
+    <tr><td><strong>Atoms</strong></td><td>the smallest parts</td><td>button, eyebrow, logo, tag, divider, form controls</td></tr>
+    <tr><td><strong>Molecules</strong></td><td>small groups of atoms</td><td>section heading, stat, breadcrumb, form field</td></tr>
+    <tr><td><strong>Organisms</strong></td><td>page sections (blocks)</td><td>hero, benefits, applications, contact, footer</td></tr>
+    <tr><td><strong>Templates</strong></td><td>page layouts</td><td>service page</td></tr>
+    <tr><td><strong>Pages</strong></td><td>real pages with content</td><td>Eye Tracking</td></tr>
+  </tbody>
+</table>
+
+Each component folder in `src/components/` holds `<name>.js` (a function that returns HTML), `<name>.css` and `<name>.stories.js`. The **Docs** tab of every component lists its options; the **Controls** panel lets you try them.
+
+## Building a page
+
+1. Start with the **Breadcrumb** and one **Hero**.
+2. Add sections from **Organisms** in any order, alternating grounds: light, sunken and dark. Never two dark sections next to each other.
+3. End with **Contact** and **Footer**.
+4. Do not change spacing, colors or fonts inside a block. If a block does not fit the content, ask for a new variant.
+5. One H1 per page (in the hero). Section titles are H2.
+
+The full rules are in [Usage rules](?path=/docs/docs-usage-rules--docs).
+
+## Rules and references
+
+- [Decisions](?path=/docs/docs-decisions--docs): what was agreed in the design reviews.
+- [Foundations](?path=/docs/docs-foundations--docs): grid, color, gradient, typography, spacing, imagery, icons.
+- [Buttons](?path=/docs/docs-buttons--docs): the button system and its states.
+- [Motion](?path=/docs/docs-motion--docs): hover, press and scroll reveal.
+- [Usage rules](?path=/docs/docs-usage-rules--docs): page building, content limits, responsive behaviour, accessibility.
+- [Astro handoff](?path=/docs/docs-astro-handoff--docs): how to port a component to Astro.
+
+## Toolbar
+
+- **Viewport**: Mobile 390, Tablet 768, Desktop 1440 (default). Organisms also have Tablet and Mobile stories.
+- **Grid**: shows the 4, 8 or 12 column grid over the story. Everything snaps to these columns.
+- **Backgrounds**: light, sunken (#F6F6F7) and dark (#2D2D2D) grounds.
+- **Pseudo states**: forces hover, focus and active on the real CSS.
+- **Accessibility** panel: automatic checks (contrast, labels, roles) for every story.
+
+## Status
+
+<table>
+  <thead>
+    <tr><th>Status</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Ready</strong></td><td>built from the approved Figma design and the rules; use it</td></tr>
+    <tr><td><strong>WIP</strong></td><td>the design is not final; the story shows a placeholder. Do not build from it</td></tr>
+  </tbody>
+</table>
+
+Work in progress: header and mega menu, mobile menu, the AI image label, page types other than the service page (blog article, case study, career, contact), motion for menus, accordions and sliders. These components are titled **(WIP)**.

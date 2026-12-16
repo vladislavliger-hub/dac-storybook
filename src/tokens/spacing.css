@@ -1,0 +1,40 @@
+/* DAC.digital spacing, radius, sizes and elevation.
+   Use only the spacing steps below. See docs/foundations.md. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Radius: 0 for cards, panels, sections and images */
+  --radius-none: 0;
+  --radius-sm: 4px;     /* tags, checkboxes, link focus ring */
+  --radius-md: 8px;     /* form fields */
+  --radius-pill: 999px; /* buttons */
+
+  /* Control sizes */
+  --control-height: 48px; /* buttons */
+  --field-height: 44px;   /* text inputs and selects, also the minimum touch target */
+  --check-size: 18px;     /* checkbox and radio */
+
+  /* Focus ring: 2 px Cool Blue, outside the element */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* Elevation: no shadows on flat surfaces (cards, panels, sections).
+     Only elevated layers (dialogs, toasts, tooltips) and the button glow. */
+  --shadow-elevated: 0 12px 28px rgb(45 45 45 / 0.1), 0 6px 12px rgb(45 45 45 / 0.06);
+
+  /* Button glow (Figma effect "Button glow") */
+  --glow-primary: 0 0 0 2px var(--color-ink), inset 0 0 10px var(--color-coral);
+  --glow-primary-hover: 0 0 0 2px var(--color-ink), inset 0 0 16px var(--color-coral);
+  --glow-primary-active: 0 0 0 2px var(--color-ink), inset 0 0 4px var(--color-coral);
+  --glow-primary-dark: 0 0 0 2px var(--color-white), 0 0 8px rgb(255 255 255 / 0.35);
+  --glow-primary-dark-hover: 0 0 0 2px var(--color-white), 0 0 12px rgb(255 255 255 / 0.5);
+  --glow-primary-dark-active: 0 0 0 2px var(--color-white), 0 0 3px rgb(255 255 255 / 0.25);
+}

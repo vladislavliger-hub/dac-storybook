@@ -1,0 +1,113 @@
+# Foundations
+
+Tokens live in `src/tokens/*.css` as CSS custom properties. Components use tokens only, never raw values.
+
+## Grid and breakpoints
+
+| | Mobile | Tablet | Desktop |
+|---|---|---|---|
+| Range | 360 to 767 px | 768 to 1279 px | 1280 px and wider |
+| Design frame | 390 | 768 | 1440 |
+| Columns | 4 | 8 | 12 |
+| Gutter | 16 px | 24 px | 24 px |
+| Page margin | 16 px | 32 px | `clamp(32px, 6.667vw, 96px)`, 96 px at 1440 |
+| Content width | fluid | fluid | max 1248 px, centred |
+| Section padding (top, bottom) | 48 px | 64 px | 96 px |
+| Heading to content | 32 px | 40 px | 48 px |
+
+At 1440 one column is 82 px and column *n* starts at `96 + (n - 1) × 106` px. Wider screens keep the content centred at 1248 px; section backgrounds run to the edge.
+
+Rules:
+
+1. **Everything snaps to columns.** Text blocks, images, cards and dividers start and end on column lines. Use the grid utilities (`.dac-container`, `.dac-grid`) or `grid-column` with the shared variables.
+2. **Leave a column of air** between a text column and an image: text in columns 1 to 5, image from column 7. Column 6 stays empty.
+3. **Images may bleed** to the right edge of the screen from a column line (hero, media blocks). They never start between columns.
+4. **Line length**: body text max about 75 characters (columns 1 to 5 or 1 to 6 on desktop).
+5. Neighbouring sections share the same column divisions, so edges line up down the page.
+
+Turn on the grid overlay in Storybook with the **Grid** toolbar button.
+
+## Color
+
+| Token | Value | Use |
+|---|---|---|
+| `--color-ink` | #2D2D2D | text on light, dark panels |
+| `--color-ink-soft` | #4A4A4A | secondary text on light, lines on dark |
+| `--color-muted` | #7A7A7A | captions on light |
+| `--color-faint` | #ABABAB | secondary text on dark |
+| `--color-line` | #E4E4E4 | hairlines on light |
+| `--color-surface` | #FFFFFF | page |
+| `--color-surface-2` | #F6F6F7 | sunken sections |
+| `--color-surface-3` | #EDEDEF | disabled fills |
+| `--color-cool-blue` | #1982FF | focus ring |
+| `--color-coral` | #FF3F44 | button glow |
+| `--gradient-brand` | 120deg, #FF5308 to #FF27B8 | the brand accent |
+
+The seven brand hues and their 80/60/40 tints are in `colors.css`. Do not invent new tints.
+
+Color modes for blocks: **light** (white or #F6F6F7 ground, ink text) and **dark** (ink ground, white text, faint secondary text).
+
+## Gradient
+
+Use the gradient as an accent only:
+
+- **Heading highlight**: one key phrase of 1 to 3 words in an H1 or H2 (28 px and larger). One highlighted heading per screen. Example: "Custom **AI Eye Tracking** Software Development".
+- **Strips**: a 6 to 8 px bar at the top edge of the hero and dark panels.
+- **Markers**: the short bar before an eyebrow label.
+- **Buttons**: the 1 px button outline and the arrow.
+- **Icons**: stroke of stat and feature icons.
+
+Never:
+
+- gradient behind body text or small text (white on gradient is 3.23:1, large text only);
+- gradient on eyebrows, captions, button labels or text under 24 px;
+- gradient text inside a gradient area;
+- more than one highlighted phrase in a heading;
+- the gradient as a full section background.
+
+## Typography
+
+One family: **Nunito Sans** (self-hosted with `@fontsource/nunito-sans`, no Google Fonts CDN for GDPR).
+
+| Style | Desktop | Tablet | Mobile | Weight | Line height |
+|---|---|---|---|---|---|
+| H1 | 48 | 40 | 34 | 600 | 1.15 |
+| H2 | 36 | 32 | 28 | 600 | 1.2 |
+| H3 | 28 | 26 | 24 | 600 | 1.25 |
+| H4 | 22 | 22 | 20 | 600 | 1.3 |
+| H5 | 18 | 18 | 18 | 700 | 1.35 |
+| P big | 22 | 20 | 18 | 400 | 1.45 |
+| P | 17 | 17 | 16 | 400 | 1.55 |
+| Caption | 13 | 13 | 13 | 400 | 1.45 |
+| Label (eyebrow) | 13 | 13 | 12 | 700, uppercase, +0.08em | 1.4 |
+| Button | 14 | 14 | 14 | 700 | 1 |
+
+Rules:
+
+- Text larger than 20 px is semibold (600), never bold. Headings use -1% tracking.
+- No period at the end of a heading.
+- Put a non-breaking space before the last word of a heading so it never stands alone on a line (`&nbsp;`). Skip it if it breaks a word on mobile.
+- Sentence or title case as in the source content; uppercase only for eyebrow labels.
+
+## Spacing, radius, elevation
+
+- Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96 px (`--space-1` to `--space-9`). Use only these values.
+- Radius: pill for buttons, 8 px for form fields, 4 px for tags and checkboxes, **0 for cards, panels, sections and images**.
+- Elevation: no shadows on flat surfaces. Shadows only on dialogs, toasts, tooltips, and the button glow.
+
+## Imagery
+
+- **Cover ratio 1200 × 680** (about 1.76:1) for case study and blog covers and the hero image slot. Use `aspect-ratio: 1200 / 680` so covers go in without cropping; where a block forces another ratio, crop at most about 25% and protect the subject with `object-position`.
+- No color overlays or tints on photos (the blue hero tint was dropped).
+- Photos in groups (capabilities) may be small; device photos stay in color because they show heatmaps.
+- Every image needs an `alt` text. Decorative images use `alt=""`.
+- AI generated or modified images get the AI label (work in progress).
+
+## Icons
+
+- Library: **Lucide** (lucide.dev, ISC license, free for commercial use; keep the license notice in the repository).
+- Stroke: **2 px at every size** (`absolute-stroke-width`), round caps and joins, no fills.
+- Sizes: 16 (inline, buttons), 20, 24 (default), 32 (feature and stat icons).
+- Color: `currentColor`; accent icons may use the brand gradient on the stroke.
+- One library only. Old detailed icons stay as small illustrations; no new ones are drawn in that style.
+- Browse and copy icon names in Storybook: **Foundations / Icons**.

@@ -1,0 +1,37 @@
+/* Section heading. Grid placement through the --col-* properties read by .dac-grid > *. */
+.dac-section-heading {
+  --col-md: 1 / -1;
+  --col-lg: 1 / span 8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-block-end: var(--heading-gap);
+  color: var(--text-primary);
+}
+
+.dac-section-heading__title {
+  max-width: 100%;
+}
+
+.dac-section-heading__lead {
+  max-width: 75ch;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* Split: heading in columns 1 to 4, content from column 5 (desktop only) */
+.dac-section-heading--split {
+  --col-lg: 1 / span 4;
+}
+
+@media (min-width: 1280px) {
+  .dac-section-heading--split {
+    margin-block-end: 0;
+  }
+}
+
+.dac-section-heading--dark {
+  --text-primary: var(--color-white);
+  --text-secondary: var(--color-faint);
+}

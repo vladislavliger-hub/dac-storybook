@@ -1,0 +1,28 @@
+{
+  "name": "dac-storybook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DAC.digital website components in plain HTML and CSS on shared tokens, documented in Storybook.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/nunito-sans": "^5.3.1",
+    "lucide-static": "^1.93.0",
+    "motion": "^15.0.3"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.6",
+    "@storybook/addon-docs": "^11.0.6",
+    "@storybook/html-vite": "^11.0.6",
+    "storybook": "^11.0.6",
+    "storybook-addon-pseudo-states": "^11.0.6",
+    "vite": "^8.4.4"
+  }
+}

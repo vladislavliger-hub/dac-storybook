@@ -1,0 +1,24 @@
+/* Select: native control with the input look and a chevron icon. */
+.dac-select {
+  position: relative;
+  display: block;
+}
+
+.dac-select__control {
+  padding-inline-end: var(--space-7);
+  cursor: pointer;
+}
+
+.dac-select__icon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  display: flex;
+  color: var(--color-ink-soft);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.dac-select--disabled .dac-select__icon {
+  color: var(--color-faint);
+}

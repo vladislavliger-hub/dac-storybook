@@ -1,0 +1,86 @@
+/* Checkbox: 18 px box, 4 px radius, ink when checked. Outline uses --color-muted for 3:1 contrast. */
+.dac-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  cursor: pointer;
+}
+
+.dac-checkbox__input {
+  position: absolute;
+  top: calc((1lh - var(--check-size)) / 2);
+  left: 0;
+  width: var(--check-size);
+  height: var(--check-size);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.dac-checkbox__box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--check-size);
+  height: var(--check-size);
+  margin-block-start: calc((1lh - var(--check-size)) / 2);
+  border: 1.5px solid var(--color-muted);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.dac-checkbox:hover .dac-checkbox__box {
+  border-color: var(--color-ink-soft);
+}
+
+.dac-checkbox__input:checked + .dac-checkbox__box {
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+:is(.dac-checkbox__input:focus-visible, .dac-checkbox.is-focus .dac-checkbox__input) + .dac-checkbox__box {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.dac-checkbox__input[aria-invalid="true"] + .dac-checkbox__box {
+  border-color: var(--color-coral);
+}
+
+.dac-checkbox:has(.dac-checkbox__input:disabled) {
+  color: var(--color-faint);
+  cursor: not-allowed;
+}
+
+.dac-checkbox__input:disabled + .dac-checkbox__box {
+  border-color: var(--color-surface-3);
+  background-color: var(--color-surface-3);
+}
+
+.dac-checkbox__input:disabled:checked + .dac-checkbox__box {
+  color: var(--color-faint);
+}
+
+.dac-checkbox__required {
+  margin-inline-start: 1px;
+}
+
+@media (forced-colors: active) {
+  .dac-checkbox__box {
+    border-color: CanvasText;
+  }
+
+  .dac-checkbox__input:checked + .dac-checkbox__box {
+    color: CanvasText;
+  }
+}

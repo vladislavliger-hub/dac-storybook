@@ -1,0 +1,23 @@
+/* Eyebrow: gradient marker + uppercase label (Label style: 13 px desktop, 12 px mobile, bold, +0.08em). */
+.dac-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-primary);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.dac-eyebrow--dark {
+  color: var(--color-line);
+}
+
+.dac-eyebrow__marker {
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-1);
+  background: var(--gradient-brand);
+}

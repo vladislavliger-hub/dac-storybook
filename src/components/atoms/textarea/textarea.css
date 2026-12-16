@@ -1,0 +1,7 @@
+/* Textarea: the input look, grows with rows, resizable vertically only. */
+.dac-textarea {
+  height: auto;
+  min-height: calc(var(--space-9) + var(--space-3));
+  padding-block: var(--space-2);
+  resize: vertical;
+}

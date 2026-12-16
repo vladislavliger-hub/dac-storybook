@@ -1,0 +1,65 @@
+/* Form field: label (14 px), control, hint or error.
+   Labels use --color-ink-soft (Figma #7A7A7A is 4.3:1 on white, below WCAG AA for 14 px text). */
+.dac-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dac-form-field__label,
+.dac-form-field__legend {
+  color: var(--color-ink-soft);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+/* Radio group: a fieldset; block layout because flex does not apply to legends */
+.dac-form-field--group {
+  display: block;
+}
+
+.dac-form-field--group > * + * {
+  margin-block-start: var(--space-2);
+}
+
+.dac-form-field__legend {
+  padding: 0;
+  color: var(--text-primary);
+}
+
+.dac-form-field__required {
+  margin-inline-start: 1px;
+}
+
+.dac-form-field__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.dac-form-field__hint,
+.dac-form-field__error {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-form-field__hint {
+  color: var(--color-ink-soft);
+}
+
+.dac-form-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--color-ink);
+}
+
+.dac-form-field__error .dac-icon {
+  flex: none;
+  margin-block-start: calc((1lh - var(--space-4)) / 2);
+  color: var(--color-coral);
+}

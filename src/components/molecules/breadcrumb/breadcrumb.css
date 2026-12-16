@@ -1,0 +1,65 @@
+/* Breadcrumb band. One line; the current page is shortened with an ellipsis when space runs out.
+   The current page uses --color-ink-soft (not #ABABAB as in Figma) to meet WCAG AA on #E4E4E4. */
+.dac-breadcrumb {
+  --_separator-size: 6px;
+  background-color: var(--color-line);
+  color: var(--color-ink);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.dac-breadcrumb__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-breadcrumb__item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.dac-breadcrumb__item:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.dac-breadcrumb__item + .dac-breadcrumb__item::before {
+  content: "";
+  flex: none;
+  width: var(--_separator-size);
+  height: var(--_separator-size);
+  border-radius: 50%;
+  background-color: var(--color-ink);
+}
+
+.dac-breadcrumb__link {
+  padding-block: var(--space-1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.dac-breadcrumb__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dac-breadcrumb__current {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-ink-soft);
+  text-overflow: ellipsis;
+}
+
+@media (forced-colors: active) {
+  .dac-breadcrumb__item + .dac-breadcrumb__item::before {
+    background-color: CanvasText;
+  }
+}

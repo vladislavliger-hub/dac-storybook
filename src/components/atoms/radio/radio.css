@@ -1,0 +1,89 @@
+/* Radio: 18 px circle, 1.5 px outline, ink dot when checked. */
+.dac-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  cursor: pointer;
+}
+
+.dac-radio__input {
+  position: absolute;
+  top: calc((1lh - var(--check-size)) / 2);
+  left: 0;
+  width: var(--check-size);
+  height: var(--check-size);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.dac-radio__circle {
+  position: relative;
+  flex: none;
+  width: var(--check-size);
+  height: var(--check-size);
+  margin-block-start: calc((1lh - var(--check-size)) / 2);
+  border: 1.5px solid var(--color-muted);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.dac-radio__circle::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-1);
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.dac-radio:hover .dac-radio__circle {
+  border-color: var(--color-ink-soft);
+}
+
+.dac-radio__input:checked + .dac-radio__circle {
+  border-color: var(--color-ink);
+}
+
+.dac-radio__input:checked + .dac-radio__circle::after {
+  opacity: 1;
+}
+
+:is(.dac-radio__input:focus-visible, .dac-radio.is-focus .dac-radio__input) + .dac-radio__circle {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.dac-radio__input[aria-invalid="true"] + .dac-radio__circle {
+  border-color: var(--color-coral);
+}
+
+.dac-radio:has(.dac-radio__input:disabled) {
+  color: var(--color-faint);
+  cursor: not-allowed;
+}
+
+.dac-radio__input:disabled + .dac-radio__circle {
+  border-color: var(--color-surface-3);
+  background-color: var(--color-surface-3);
+}
+
+.dac-radio__input:disabled + .dac-radio__circle::after {
+  background-color: var(--color-faint);
+}
+
+@media (forced-colors: active) {
+  .dac-radio__circle {
+    border-color: CanvasText;
+  }
+
+  .dac-radio__circle::after {
+    background-color: CanvasText;
+  }
+}

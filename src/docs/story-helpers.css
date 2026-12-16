@@ -1,0 +1,162 @@
+/* Styles for stories and documentation pages only (sb- prefix). Not part of the components. */
+
+.sb-ground {
+  padding: var(--space-6);
+  background-color: var(--surface-ground);
+  color: var(--text-primary);
+}
+
+.sb-ground--sunken {
+  --surface-ground: var(--color-surface-2);
+}
+
+.sb-ground--dark {
+  --text-primary: var(--color-white);
+  --text-secondary: var(--color-faint);
+  --text-muted: var(--color-faint);
+  --surface-ground: var(--color-ink);
+  --border-subtle: var(--color-ink-soft);
+  --border-strong: var(--color-white);
+}
+
+.sb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.sb-stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sb-note {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-secondary);
+}
+
+.sb-title {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+  margin-block-end: var(--space-4);
+}
+
+.sb-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-faint);
+  color: var(--color-ink-soft);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+
+.sb-ground--dark .sb-placeholder {
+  background: transparent;
+  border-color: var(--color-ink-soft);
+  color: var(--color-faint);
+}
+
+/* States matrix (buttons) */
+.sb-scroll {
+  overflow-x: auto;
+  padding: var(--space-2);
+}
+
+.sb-matrix {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.sb-matrix th,
+.sb-matrix td {
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.sb-matrix thead th {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+}
+
+.sb-matrix tbody th {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  width: 112px;
+}
+
+/* Tables on documentation stories */
+.sb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.sb-table th,
+.sb-table td {
+  padding: var(--space-2) var(--space-4) var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sb-table th {
+  font-weight: var(--fw-bold);
+}
+
+.sb-table code,
+.sb-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* Grid overlay (toolbar: Grid) */
+.sb-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+
+.sb-grid-overlay .dac-container,
+.sb-grid-overlay .dac-grid {
+  height: 100%;
+}
+
+.sb-grid-overlay__col {
+  background: color-mix(in srgb, var(--color-cool-blue) 12%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--color-cool-blue) 35%, transparent);
+}
+
+.sb-grid-overlay .dac-grid > .sb-grid-overlay__col {
+  grid-column: auto;
+}
+
+.sb-grid-overlay__col:nth-child(n + 5) {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .sb-grid-overlay__col:nth-child(n + 5) {
+    display: block;
+  }
+
+  .sb-grid-overlay__col:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .sb-grid-overlay__col:nth-child(n + 9) {
+    display: block;
+  }
+}

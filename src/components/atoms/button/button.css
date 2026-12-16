@@ -1,0 +1,249 @@
+/* Button and link (docs/buttons.md, Figma 905:4869 "Glow outline + gradient arrow").
+   Pills, 48 px high, label 14 px bold, 24 px side padding, 12 px gap, short gradient arrow.
+   State classes (.is-hover, .is-focus, .is-active, .is-disabled, .is-loading) mirror the
+   real pseudo-classes so every state can be shown in the documentation. */
+
+.dac-button {
+  /* Primary on light ground */
+  --_fill: var(--color-ink);
+  --_label: var(--color-white);
+  --_glow: var(--glow-primary);
+  --_glow-hover: var(--glow-primary-hover);
+  --_glow-active: var(--glow-primary-active);
+  --_press: var(--motion-press-scale);
+  --_disabled-fill: var(--color-surface-3);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  height: var(--control-height);
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  /* 1 px gradient outline: fill clipped to the padding box over the gradient on the border box */
+  background: linear-gradient(var(--_fill), var(--_fill)) padding-box, var(--gradient-brand) border-box;
+  box-shadow: var(--_glow);
+  color: var(--_label);
+  font-family: var(--font-family);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-button);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.dac-button__label {
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.dac-button__icon {
+  display: inline-flex;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dac-button {
+    transition:
+      box-shadow var(--duration-base) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      opacity var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .dac-button__icon {
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+}
+
+/* Primary on dark ground */
+.dac-button--dark {
+  --_fill: var(--color-white);
+  --_label: var(--color-ink);
+  --_glow: var(--glow-primary-dark);
+  --_glow-hover: var(--glow-primary-dark-hover);
+  --_glow-active: var(--glow-primary-dark-active);
+  --_disabled-fill: var(--color-ink-soft);
+}
+
+/* Secondary: transparent, 1 px outline; the outline becomes the gradient on hover */
+.dac-button--secondary {
+  --_label: var(--color-ink);
+  --_glow: none;
+  --_glow-hover: none;
+  --_glow-active: none;
+  --_press: 1;
+  --_outline: var(--color-ink);
+  --_active-fill: var(--color-surface-2);
+  --_disabled-outline: var(--color-surface-3);
+  background: transparent;
+  border-color: var(--_outline);
+}
+
+.dac-button--secondary.dac-button--dark {
+  --_label: var(--color-white);
+  --_outline: color-mix(in srgb, var(--color-white) 40%, transparent);
+  --_active-fill: var(--color-ink-soft);
+  --_disabled-outline: color-mix(in srgb, var(--color-white) 15%, transparent);
+}
+
+/* Gradient outline ring for the secondary hover and active states (works on any ground) */
+.dac-button--secondary::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--gradient-brand);
+  -webkit-mask: linear-gradient(var(--color-ink) 0 0) content-box, linear-gradient(var(--color-ink) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+/* Link: ink label (white on dark) with the gradient arrow */
+.dac-button--link {
+  --_label: var(--color-ink);
+  --_glow: none;
+  --_glow-hover: none;
+  --_glow-active: none;
+  --_press: 1;
+  height: auto;
+  padding: 0;
+  gap: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-button--link.dac-button--dark {
+  --_label: var(--color-white);
+}
+
+/* Larger hit area without changing the layout (touch target at least 44 px) */
+.dac-button--link::after {
+  content: "";
+  position: absolute;
+  inset-block: calc((100% - var(--field-height)) / 2);
+  inset-inline: calc(-1 * var(--space-1));
+}
+
+/* Hover */
+:is(.dac-button:hover, .dac-button.is-hover) {
+  box-shadow: var(--_glow-hover);
+}
+
+:is(.dac-button:hover, .dac-button.is-hover) .dac-button__icon {
+  transform: translateX(var(--motion-arrow-shift));
+}
+
+:is(.dac-button--secondary:hover, .dac-button--secondary.is-hover) {
+  border-color: transparent;
+}
+
+:is(.dac-button--secondary:hover, .dac-button--secondary.is-hover)::before {
+  opacity: 1;
+}
+
+:is(.dac-button--link:hover, .dac-button--link.is-hover) .dac-button__label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Focus (keyboard): 2 px Cool Blue ring, clear of the 2 px glow ring */
+:is(.dac-button:focus-visible, .dac-button.is-focus) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: calc(var(--focus-offset) + 2px);
+}
+
+/* Active (pressed) */
+:is(.dac-button:active, .dac-button.is-active) {
+  box-shadow: var(--_glow-active);
+  transform: scale(var(--_press));
+}
+
+:is(.dac-button--secondary:active, .dac-button--secondary.is-active) {
+  border-color: transparent;
+  background-color: var(--_active-fill);
+}
+
+:is(.dac-button--secondary:active, .dac-button--secondary.is-active)::before {
+  opacity: 1;
+}
+
+:is(.dac-button--link:active, .dac-button--link.is-active) {
+  opacity: 0.7;
+}
+
+/* Loading: spinner instead of the icon, label at 70% */
+.dac-button.is-loading {
+  box-shadow: var(--_glow-active);
+  cursor: progress;
+}
+
+.dac-button.is-loading .dac-button__label {
+  opacity: 0.7;
+}
+
+.dac-button.is-loading .dac-button__icon {
+  transform: none;
+}
+
+.dac-spinner {
+  animation: dac-button-spin var(--motion-spin) linear infinite;
+}
+
+@keyframes dac-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Disabled: grey fill, faint label, no outline or glow */
+:is(.dac-button:disabled, .dac-button.is-disabled, .dac-button[aria-disabled="true"]) {
+  border-color: transparent;
+  background: var(--_disabled-fill);
+  box-shadow: none;
+  color: var(--color-faint);
+  cursor: not-allowed;
+  transform: none;
+}
+
+:is(.dac-button:disabled, .dac-button.is-disabled, .dac-button[aria-disabled="true"]) .dac-button__icon {
+  transform: none;
+}
+
+:is(.dac-button:disabled, .dac-button.is-disabled, .dac-button[aria-disabled="true"]) .dac-arrow path {
+  stroke: currentColor;
+}
+
+:is(.dac-button--secondary:disabled, .dac-button--secondary.is-disabled, .dac-button--secondary[aria-disabled="true"]) {
+  border-color: var(--_disabled-outline);
+  background: transparent;
+}
+
+:is(.dac-button--secondary:disabled, .dac-button--secondary.is-disabled, .dac-button--secondary[aria-disabled="true"])::before {
+  opacity: 0;
+}
+
+@media (forced-colors: active) {
+  .dac-button {
+    border-color: ButtonText;
+  }
+}

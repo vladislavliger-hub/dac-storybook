@@ -1,0 +1,54 @@
+/* Text field (input, textarea, select control).
+   Figma contact form 918:5463: 44 px high, 8 px radius, #F6F6F7 fill, 1 px #E4E4E4 outline. */
+.dac-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--field-height);
+  margin: 0;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+  font-family: var(--font-family);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  appearance: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.dac-input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+:is(.dac-input:hover, .dac-input.is-hover) {
+  border-color: var(--color-faint);
+}
+
+:is(.dac-input:focus-visible, .dac-input.is-focus) {
+  border-color: var(--color-ink-soft);
+  background-color: var(--color-surface);
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.dac-input[aria-invalid="true"] {
+  border-color: var(--color-coral);
+}
+
+.dac-input:disabled {
+  border-color: var(--color-surface-3);
+  background-color: var(--color-surface-3);
+  color: var(--color-faint);
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .dac-input {
+    border-color: FieldText;
+  }
+}
