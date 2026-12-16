@@ -30,11 +30,12 @@
      Only elevated layers (dialogs, toasts, tooltips) and the button glow. */
   --shadow-elevated: 0 12px 28px rgb(45 45 45 / 0.1), 0 6px 12px rgb(45 45 45 / 0.06);
 
-  /* Button glow (Figma effect "Button glow") */
-  --glow-primary: 0 0 0 2px var(--color-ink), inset 0 0 10px var(--color-coral);
-  --glow-primary-hover: 0 0 0 2px var(--color-ink), inset 0 0 16px var(--color-coral);
-  --glow-primary-active: 0 0 0 2px var(--color-ink), inset 0 0 4px var(--color-coral);
-  --glow-primary-dark: 0 0 0 2px var(--color-white), 0 0 8px rgb(255 255 255 / 0.35);
-  --glow-primary-dark-hover: 0 0 0 2px var(--color-white), 0 0 12px rgb(255 255 255 / 0.5);
-  --glow-primary-dark-active: 0 0 0 2px var(--color-white), 0 0 3px rgb(255 255 255 / 0.25);
+  /* Button glow (Figma effect styles "Effects/Button glow" and "... · on dark").
+     No outer ring: the 1 px gradient outline is the outer edge of the button. */
+  --glow-primary: inset 0 0 10px var(--color-coral);
+  --glow-primary-hover: inset 0 0 16px var(--color-coral);
+  --glow-primary-active: inset 0 0 4px var(--color-coral);
+  --glow-primary-dark: 0 0 16px rgb(255 255 255 / 0.35);
+  --glow-primary-dark-hover: 0 0 24px rgb(255 255 255 / 0.5);
+  --glow-primary-dark-active: 0 0 6px rgb(255 255 255 / 0.25);
 }

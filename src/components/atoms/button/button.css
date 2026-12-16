@@ -166,10 +166,10 @@
   text-underline-offset: 0.2em;
 }
 
-/* Focus (keyboard): 2 px Cool Blue ring, clear of the 2 px glow ring */
+/* Focus (keyboard): 2 px Cool Blue ring, 2 px from the button edge */
 :is(.dac-button:focus-visible, .dac-button.is-focus) {
   outline: var(--focus-width) solid var(--focus-color);
-  outline-offset: calc(var(--focus-offset) + 2px);
+  outline-offset: var(--focus-offset);
 }
 
 /* Active (pressed) */

@@ -6,7 +6,7 @@ One system for the whole site. All buttons are pills, 48 px high, label 14 px bo
 
 | Type | Light ground | Dark ground | Use |
 |---|---|---|---|
-| **Primary** | ink fill, white label, 1 px gradient outline, glow: 2 px ink ring + soft coral inner glow | white fill, ink label, 1 px gradient outline, glow: 2 px white ring + soft white outer glow | the main action of a block, max one per block |
+| **Primary** | ink fill, white label, 1 px gradient outline, soft coral inner glow, no outer ring | white fill, ink label, 1 px gradient outline, soft white outer glow, no outer ring | the main action of a block, max one per block |
 | **Secondary** | transparent, 1 px ink outline, ink label | transparent, 1 px white outline, white label | a second action next to a primary |
 | **Link** | ink label + gradient arrow | white label + gradient arrow | "read more", inline navigation |
 | **Submit** | primary light with a send icon (white) instead of the arrow | not used | forms |
