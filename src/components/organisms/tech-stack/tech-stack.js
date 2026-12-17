@@ -11,9 +11,9 @@ const BOX_W = 122;
 const BOX_H = 72;
 
 /**
- * Default categories: the Eye Tracking page (Figma 918:5375). The Figma category icons are old
- * detailed icons; these are the closest Lucide icons: brain-circuit, cog, cloud-cog, chart-area,
- * scan-search, database, monitor-smartphone.
+ * Default categories: the Eye Tracking page (Figma 918:5375). Category icons are the same Lucide icons
+ * as in Figma (Icon / Line, 32 px, brand gradient, 2 px stroke): brain-circuit, cog, cloud-cog,
+ * chart-area, scan-search, database, monitor-smartphone.
  * Logos: files in public/img/tech-stack/, `size` is [width, height] in Figma pixels in the 122 x 72 box.
  */
 export const TECH_STACK_CATEGORIES = [

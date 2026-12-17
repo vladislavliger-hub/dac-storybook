@@ -112,11 +112,30 @@ Rules:
 - Every image needs an `alt` text. Decorative images use `alt=""`.
 - AI generated or modified images get the AI label (work in progress).
 
+## Logo walls (client and tool logos)
+
+- Every logo sits in an **equal fixed box**: no outline, no fill, in color. The boxes line up on the grid; the logo is centred in its box.
+- Logos are sized **optically**, not to the same width or height: a wide word mark gets more width and less height, a round or square mark less of both, so they all carry the same visual weight.
+- The optical size is set in Figma and stored in the data as `size: [width, height]` in Figma pixels inside the box (Tech stack: 122 × 72, Trusted by: 152 × 72). Files with padding are drawn larger; the box clips them.
+- Used in **Tech stack** (3 logos per category) and **Trusted by** (5 per row on desktop and tablet, 3 on mobile).
+- A new logo: place it in the Figma box, set its optical size there, copy the size into the data.
+
 ## Icons
 
 - Library: **Lucide** (lucide.dev, ISC license, free for commercial use; keep the license notice in the repository).
 - Stroke: **2 px at every size** (`absolute-stroke-width`), round caps and joins, no fills.
 - Sizes: 16 (inline, buttons), 20, 24 (default), 32 (feature and stat icons).
 - Color: `currentColor`; accent icons may use the brand gradient on the stroke.
+- Figma variant names are the Lucide names, so `Icon / Line · cloud-cog` in Figma is `icon("cloud-cog")` in code.
 - One library only. Old detailed icons stay as small illustrations; no new ones are drawn in that style.
 - Browse and copy icon names in Storybook: **Foundations / Icons**.
+
+Where each style goes (the same in Figma, library **Icon / Line**, and in code):
+
+| Block | Size | Color | Icons |
+|---|---|---|---|
+| Tech stack, category icon | 32 | brand gradient | brain-circuit, cog, cloud-cog, chart-area, scan-search, database, monitor-smartphone |
+| Applications tiles | 32 | brand gradient | heart-pulse, graduation-cap, shopping-cart, shield-check |
+| Stats | 32 | brand gradient | eye, target |
+| Benefits tiles | 32 | Cool Blue | smartphone, move-3d, layout-grid, chart-column, lock-keyhole |
+| Process steps | 24 | Cool Blue | target, flask-conical, database, sliders-horizontal, rocket |

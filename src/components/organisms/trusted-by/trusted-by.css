@@ -1,10 +1,10 @@
-/* Trusted by: hairline, title and a logo strip. Figma 918:5133 (desktop), 918:5576 (mobile).
-   Every logo is centred in a fixed box (object-fit: contain), so all logos get the same slot.
-   Logos per row: 3 on mobile (Figma), 5 on tablet (9 logos: 5 + 4 instead of 4 + 4 + 1),
-   one row on desktop (Figma: 9 logos in columns 5 to 12). */
+/* Trusted by: hairline, title and a logo grid. Figma 918:5133 (desktop), 918:5576 (mobile).
+   Logos sit in equal fixed boxes (no outline, no fill), each at its own optical size from the data,
+   the same way as the logos in the Tech stack.
+   Logos per row: 3 on mobile (box 64 px high), 5 on tablet and desktop (box 72 px high);
+   9 logos make 5 + 4. Desktop: logos in columns 5 to 12. */
 .dac-trusted-by {
-  --_box-width: calc(var(--space-8) + var(--space-5)); /* 88 px */
-  --_box-height: var(--space-7);                        /* 48 px */
+  --_box-h: var(--space-8);                            /* 64 px */
   --_per-row: 3;
   /* Bottom padding: the section rhythm on mobile and tablet, a compact 64 px on desktop (Figma) */
   padding-block-end: var(--section-pad);
@@ -34,26 +34,30 @@
 
 .dac-trusted-by__logos {
   display: grid;
-  grid-template-columns: repeat(var(--_per-row), var(--_box-width));
-  justify-content: space-between;
-  gap: var(--space-5) var(--space-2);
+  grid-template-columns: repeat(var(--_per-row), minmax(0, 1fr));
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Equal box; the logo is centred and clipped by it */
 .dac-trusted-by__logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--_box-width);
-  height: var(--_box-height);
+  position: relative;
+  height: var(--_box-h);
+  overflow: hidden;
 }
 
+/* Logo size comes from the data (percent of the box); contain keeps the ratio */
 .dac-trusted-by__image {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--logo-w, 52%);
+  height: var(--logo-h, 44%);
+  max-width: none;
   object-fit: contain;
+  transform: translate(-50%, -50%);
 }
 
 .dac-trusted-by--grayscale .dac-trusted-by__image {
@@ -62,7 +66,12 @@
 
 @media (min-width: 768px) {
   .dac-trusted-by {
+    --_box-h: calc(var(--space-8) + var(--space-2)); /* 72 px */
     --_per-row: 5;
+  }
+
+  .dac-trusted-by__logos {
+    gap: var(--space-4);
   }
 
   .dac-trusted-by__divider {
@@ -73,7 +82,6 @@
 /* Desktop: title in columns 1 to 4, logos in columns 5 to 12, vertically centred */
 @media (min-width: 1280px) {
   .dac-trusted-by {
-    --_box-width: calc(var(--space-8) + var(--space-2)); /* 72 px */
     padding-block-end: var(--space-8);
   }
 
@@ -90,6 +98,5 @@
   .dac-trusted-by__logos {
     --col-lg: 5 / -1;
     align-self: center;
-    grid-template-columns: repeat(auto-fit, var(--_box-width));
   }
 }

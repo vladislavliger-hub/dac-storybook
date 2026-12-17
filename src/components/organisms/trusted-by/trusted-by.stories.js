@@ -13,7 +13,12 @@ export default {
   },
   argTypes: {
     title: { control: "text", description: "One line, no period at the end" },
-    logos: { control: "object", description: "`{ name, src, width, height }` per logo; `name` is the alt text, `src` a path in `public/img/`" },
+    logos: {
+      control: "object",
+      description:
+        "`{ name, src, size }` per logo; `name` is the alt text, `src` a path in `public/img/`, " +
+        "`size` is `[width, height]` in Figma pixels in the 152 × 72 box (the optical size of that logo)",
+    },
     tone: { control: "inline-radio", options: TRUSTED_BY_TONES, description: "Logos as supplied (Figma) or in grayscale" },
     divider: { control: "boolean", description: "Hairline above the strip. After a white section the band joins it without extra top padding." },
     className: { table: { disable: true } },
@@ -23,11 +28,12 @@ export default {
     docs: {
       description: {
         component:
-          "Client logo strip with a short title. Every logo is centred in a fixed box (72 × 48 on desktop, 88 × 48 on tablet and mobile) " +
-          "and scaled with `object-fit: contain`, so each logo gets the same slot. " +
-          "Desktop: title in columns 1 to 4, logos in one row in columns 5 to 12. Tablet: title above, 5 logos per row. Mobile: 3 per row. " +
+          "Client logos with a short title. Every logo sits in an equal fixed box (no outline, no fill) at its own optical size " +
+          "(`size` in the data), in color, the same way as the logos in the Tech stack: wide word marks get more width, round and square marks less, " +
+          "so no logo dominates. " +
+          "Desktop: title in columns 1 to 4, logos in columns 5 to 12, 5 per row (box 72 px high). Tablet: title above, 5 per row. Mobile: 3 per row (box 64 px high). " +
           "Variants: `tone` color (as in Figma) or grayscale; hairline on or off. With the hairline, the band follows a white section without extra top padding (as under the Intro). " +
-          "Limits: 6 to 9 logos (9 fit one row on desktop), white ground only because some logo files are JPEGs with a white background. " +
+          "Limits: 6 to 10 logos (9 make 5 + 4), white ground only because some logo files are JPEGs with a white background. " +
           "Figma 918:5133 (desktop), 918:5576 (mobile). Catalogue module: `logo-strip`.",
       },
     },
