@@ -1,7 +1,7 @@
 import "./capabilities.css";
 import { sectionHeading } from "../../molecules/section-heading/section-heading.js";
 import { asset } from "../../../utils/asset.js";
-import { cx } from "../../../utils/html.js";
+import { cx, nbsp } from "../../../utils/html.js";
 
 /** Default items: the Eye Tracking page (Figma 918:5199). Photos are 640 x 480 (4:3). */
 export const CAPABILITY_ITEMS = [
@@ -36,7 +36,7 @@ export const capabilityItem = ({ title, image = "", alt = "", showImage = true }
   (showImage && image
     ? `<img class="dac-capabilities__photo" src="${image}" alt="${alt}" width="640" height="480" loading="lazy" decoding="async">`
     : "") +
-  `<h3 class="dac-capabilities__title">${title}</h3>` +
+  `<h3 class="dac-capabilities__title">${nbsp(title)}</h3>` +
   `</li>`;
 
 /**

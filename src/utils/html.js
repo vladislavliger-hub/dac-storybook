@@ -1,11 +1,33 @@
 // Small string helpers for the template functions.
 
+// Short words that never end a line in a heading: articles, conjunctions,
+// prepositions and possessives. They are glued to the next word.
+const SHORT_WORDS = "a|an|the|and|or|of|in|on|at|to|for|with|by|from|into|our|your|&|&amp;";
+const SHORT_WORD_SPACE = new RegExp(`(?<=^|[\\s(])(${SHORT_WORDS})\\s+`, "gi");
+
 /**
- * Put a non-breaking space before the last word, so it never stands alone on a line.
+ * Line-break rules for headings and short texts:
+ * a non-breaking space before the last word, so it never stands alone on a line,
+ * and after short words (a, the, and, of, in, for, your…), so a line never ends with one.
  * Tag aware: whitespace inside HTML tags is ignored.
  * @param {string} text plain text or HTML
  */
 export function nbsp(text = "") {
+  return glueShortWords(glueLastWord(text));
+}
+
+/**
+ * Glue short words to the next word, outside HTML tags only.
+ * Use it alone where a forced last-word glue could split a word on mobile (hero H1).
+ */
+export function glueShortWords(html) {
+  return String(html)
+    .split(/(<[^>]*>)/)
+    .map((part, i) => (i % 2 ? part : part.replace(SHORT_WORD_SPACE, "$1&nbsp;")))
+    .join("");
+}
+
+function glueLastWord(text = "") {
   const source = String(text);
   const trimmed = source.trimEnd();
   let inTag = false;

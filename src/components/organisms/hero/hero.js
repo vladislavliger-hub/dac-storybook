@@ -3,7 +3,7 @@ import { eyebrow as eyebrowAtom } from "../../atoms/eyebrow/eyebrow.js";
 import { button } from "../../atoms/button/button.js";
 import { stat } from "../../molecules/stat/stat.js";
 import { asset } from "../../../utils/asset.js";
-import { cx, highlight as highlightPhrase } from "../../../utils/html.js";
+import { cx, glueShortWords, highlight as highlightPhrase } from "../../../utils/html.js";
 
 const DEFAULT_IMAGE = {
   src: asset("hero/eye-tracking.webp"),
@@ -68,8 +68,8 @@ export const hero = ({
     `<div class="dac-container"><div class="dac-grid dac-hero__grid">` +
     `<div class="dac-hero__text">` +
     (eyebrow ? eyebrowAtom({ text: eyebrow, mode: "dark", marker: false, className: "dac-hero__eyebrow" }) : "") +
-    // No non-breaking space here: at 36 px on a 390 px screen "Software Development" would not fit on one line.
-    `<h1 class="dac-hero__title dac-h1">${highlightPhrase(title, highlight)}</h1>` +
+    // Short words only, no forced last-word glue: at 36 px on a 390 px screen "Software Development" would not fit on one line; text-wrap: pretty handles the last line.
+    `<h1 class="dac-hero__title dac-h1">${glueShortWords(highlightPhrase(title, highlight))}</h1>` +
     (full && description ? `<p class="dac-hero__description dac-p-big">${description}</p>` : "") +
     (cta && cta.label
       ? `<div class="dac-hero__cta">${button({ label: cta.label, href: cta.href || "#", kind: "primary", mode: "dark" })}</div>`

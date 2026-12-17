@@ -1,7 +1,7 @@
 import "./applications.css";
 import { sectionHeading } from "../../molecules/section-heading/section-heading.js";
 import { icon as lucide } from "../../../utils/icon.js";
-import { cx } from "../../../utils/html.js";
+import { cx, nbsp } from "../../../utils/html.js";
 
 /**
  * Default tiles: the Eye Tracking page (Figma 918:5225). The Figma icons are custom line icons;
@@ -43,7 +43,7 @@ export const APPLICATION_ITEMS = [
 export const applicationTile = ({ icon = "", title, text, showIcon = true }) =>
   `<li class="dac-applications__tile" data-reveal>` +
   (showIcon && icon ? `<span class="dac-applications__icon">${lucide(icon, { size: 32, gradient: true })}</span>` : "") +
-  `<h3 class="dac-applications__title">${title}</h3>` +
+  `<h3 class="dac-applications__title">${nbsp(title)}</h3>` +
   `<p class="dac-applications__text">${text}</p>` +
   `</li>`;
 

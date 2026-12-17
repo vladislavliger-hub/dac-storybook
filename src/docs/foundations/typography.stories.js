@@ -62,7 +62,8 @@ export const Rules = {
     <ul class="dac-p" style="padding-left: 1.2em; display: grid; gap: var(--space-2); max-width: 75ch">
       <li>Text larger than 20 px is semibold (600), never bold. Headings use -1% tracking.</li>
       <li>No period at the end of a heading.</li>
-      <li>Non-breaking space before the last word of a heading (<code class="sb-code">nbsp()</code> in <code class="sb-code">src/utils/html.js</code>).</li>
+      <li>No single word on the last line and no short word (a, the, and, of, in, for…) at the end of a line: non-breaking spaces from <code class="sb-code">nbsp()</code> in <code class="sb-code">src/utils/html.js</code>.</li>
+      <li>No hyphenation or split words in headings.</li>
       <li>The gradient highlight goes on one key phrase (1 to 3 words) of an H1 or H2 only (<code class="sb-code">highlight()</code>).</li>
       <li>Sentence or title case as in the source content; uppercase only for eyebrow labels.</li>
       <li>Body text max about 75 characters per line.</li>

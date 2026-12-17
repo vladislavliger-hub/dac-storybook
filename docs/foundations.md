@@ -85,8 +85,11 @@ One family: **Nunito Sans** (self-hosted with `@fontsource/nunito-sans`, no Goog
 Rules:
 
 - Text larger than 20 px is semibold (600), never bold. Headings use -1% tracking.
-- No period at the end of a heading.
-- Put a non-breaking space before the last word of a heading so it never stands alone on a line (`&nbsp;`). Skip it if it breaks a word on mobile.
+- No period at the end of a heading. Question and exclamation marks are fine.
+- **No single word on the last line.** Put a non-breaking space (`&nbsp;`) before the last word of a heading, card title or button label. Skip it only when the two words together are wider than the line on mobile; a split word is worse than a lone one.
+- **No short word at the end of a line.** Articles, conjunctions, prepositions and possessives (a, an, the, and, or, of, in, on, at, to, for, with, by, from, into, our, your, &) are glued to the next word with `&nbsp;`, so "in Computer Vision" breaks before "in", not after it.
+- **No hyphenation in headings.** Headings never split a word, neither automatically nor with a manual hyphen. If a word does not fit, shorten or rewrite the heading.
+- `nbsp()` in `src/utils/html.js` applies the first two rules; components call it on headings and card titles. The hero H1 glues short words only and uses `text-wrap: balance`, because a forced pair can be wider than a 390 px screen. All headings also get `text-wrap: pretty` and `hyphens: none`. In Figma use the same non-breaking spaces (Option/Alt + Space).
 - Sentence or title case as in the source content; uppercase only for eyebrow labels.
 
 ## Spacing, radius, elevation

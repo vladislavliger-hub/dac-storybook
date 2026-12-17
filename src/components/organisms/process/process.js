@@ -1,6 +1,6 @@
 import { sectionHeading } from "../../molecules/section-heading/section-heading.js";
 import { icon } from "../../../utils/icon.js";
-import { cx } from "../../../utils/html.js";
+import { cx, nbsp } from "../../../utils/html.js";
 import "./process.css";
 
 /** Steps of the Eye Tracking page, in the Figma order. Icons are Lucide names. */
@@ -49,7 +49,7 @@ export const processStep = ({ icon: iconName = "", title, text, label = "" }) =>
   `<div class="dac-process__head">` +
   (iconName ? `<span class="dac-process__icon">${icon(iconName, { size: 24 })}</span>` : "") +
   (label ? `<p class="dac-process__label dac-label">${label}</p>` : "") +
-  `<h3 class="dac-process__title dac-h5">${title}</h3>` +
+  `<h3 class="dac-process__title dac-h5">${nbsp(title)}</h3>` +
   `</div>` +
   `<p class="dac-process__text">${text}</p>` +
   `</li>`;

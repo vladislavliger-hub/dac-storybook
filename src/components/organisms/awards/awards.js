@@ -1,6 +1,6 @@
 import { divider as dividerAtom } from "../../atoms/divider/divider.js";
 import { asset } from "../../../utils/asset.js";
-import { cx } from "../../../utils/html.js";
+import { cx, nbsp } from "../../../utils/html.js";
 import "./awards.css";
 
 /** Awards of the Eye Tracking page, in the Figma order. Logos are the raster files from Figma. */
@@ -54,7 +54,7 @@ export const awardItem = ({ logo, width, height, title, issuer }) =>
   `<img class="dac-awards__logo" src="${asset(logo)}" alt=""` +
   (width ? ` width="${width}" height="${height}"` : "") +
   ` loading="lazy" decoding="async">` +
-  `<h3 class="dac-awards__title">${title}</h3>` +
+  `<h3 class="dac-awards__title">${nbsp(title)}</h3>` +
   `<p class="dac-awards__issuer">${issuer}</p>` +
   `</li>`;
 

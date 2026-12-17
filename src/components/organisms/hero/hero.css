@@ -28,6 +28,9 @@
 
 .dac-hero__title {
   max-width: 100%;
+  /* Even lines, so the last word never stands alone. A forced &nbsp; is not used here:
+     "Software Development" is wider than a 390 px screen at 36 px. */
+  text-wrap: balance;
 }
 
 .dac-hero__description {

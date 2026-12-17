@@ -24,7 +24,13 @@
 | Case study tags | max 2 |
 | Body line length | about 75 characters |
 
-Headings: no period at the end, non-breaking space before the last word, gradient highlight on one key phrase only where the block allows it.
+Headings:
+
+- no period at the end;
+- no single word on the last line, no short word (a, the, and, of, in, for, your…) at the end of a line, no hyphenated or split words (see Foundations, Typography; `nbsp()` handles the first two);
+- gradient highlight on one key phrase only, where the block allows it.
+
+Before you hand over a page, read every heading at 1440, 768 and 390 px wide and check these line breaks.
 
 ## Responsive behaviour
 

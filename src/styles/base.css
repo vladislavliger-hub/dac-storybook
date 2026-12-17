@@ -59,6 +59,16 @@ a {
   letter-spacing: var(--tracking-heading);
 }
 
+/* Headings never hyphenate or split a word; the browser avoids a lone last word
+   where it can (text-wrap: pretty), on top of the non-breaking spaces from nbsp(). */
+h1, h2, h3, h4, h5, h6,
+.dac-h1, .dac-h2, .dac-h3, .dac-h4, .dac-h5 {
+  text-wrap: pretty;
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 .dac-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
 .dac-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
 .dac-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
