@@ -20,7 +20,7 @@ let uid = 0;
  * @param {string} [props.title="Wondering How to Start? Try Our AI Ideation Workshop"] H2, max 2 lines on desktop, no period at the end
  * @param {string} [props.highlight=""] one key phrase of the title in the gradient (max one per screen)
  * @param {string} [props.text] short text, about 220 characters
- * @param {string} [props.buttonLabel="Schedule Your Workshop"] about 25 characters, starts with a verb
+ * @param {string} [props.buttonLabel="Schedule your workshop"] about 25 characters, starts with a verb
  * @param {string} [props.buttonHref="#"]
  * @param {"dark"|"light"} [props.mode="dark"] dark panel (Figma) or sunken light panel (derived, for pages
  *   where a dark block is already next to it)
@@ -31,7 +31,7 @@ export const workshopCta = ({
   title = "Wondering How to Start? Try Our AI Ideation Workshop",
   highlight = "",
   text = "One day of workshop with out experts will help you build a clear roadmap for introducing AI to your plant production. Learn more and book your AI Potential Discovery Workshop.",
-  buttonLabel = "Schedule Your Workshop",
+  buttonLabel = "Schedule your workshop",
   buttonHref = "#",
   mode = "dark",
   ornament = true,

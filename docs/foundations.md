@@ -90,7 +90,8 @@ Rules:
 - **No short word at the end of a line.** Articles, conjunctions, prepositions and possessives (a, an, the, and, or, of, in, on, at, to, for, with, by, from, into, our, your, &) are glued to the next word with `&nbsp;`, so "in Computer Vision" breaks before "in", not after it.
 - **No hyphenation in headings.** Headings never split a word, neither automatically nor with a manual hyphen. If a word does not fit, shorten or rewrite the heading.
 - `nbsp()` in `src/utils/html.js` applies the first two rules; components call it on headings and card titles. The hero H1 glues short words only and uses `text-wrap: balance`, because a forced pair can be wider than a 390 px screen. All headings also get `text-wrap: pretty` and `hyphens: none`. In Figma use the same non-breaking spaces (Option/Alt + Space).
-- Sentence or title case as in the source content; uppercase only for eyebrow labels.
+- Sentence or title case for headings as in the source content; uppercase only for eyebrow labels. Button labels are always in sentence case: "Schedule your workshop", not "Schedule Your Workshop".
+- Heading styles (H1 to H5) only for headings and card titles. Leads, statements and descriptions use P big or P, even when they run under a heading or close a block.
 
 ## Spacing, radius, elevation
 

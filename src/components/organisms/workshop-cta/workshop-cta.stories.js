@@ -9,7 +9,7 @@ export default {
     title: "Wondering How to Start? Try Our AI Ideation Workshop",
     highlight: "",
     text: "One day of workshop with out experts will help you build a clear roadmap for introducing AI to your plant production. Learn more and book your AI Potential Discovery Workshop.",
-    buttonLabel: "Schedule Your Workshop",
+    buttonLabel: "Schedule your workshop",
     buttonHref: "#",
     mode: "dark",
     ornament: true,

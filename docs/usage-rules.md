@@ -16,7 +16,7 @@
 | Hero description | about 160 characters |
 | Eyebrow | about 32 characters, uppercase |
 | Section H2 | 2 lines |
-| Button label | about 25 characters, starts with a verb |
+| Button label | about 25 characters, starts with a verb, sentence case ("Schedule your workshop", "Contact us"); capitals only for names (IT, TensorFlow, PoC) |
 | Card title | 2 lines |
 | Card text | about 220 characters |
 | Stat number | up to 6 characters (80%, <1 cm) |
@@ -28,7 +28,8 @@ Headings:
 
 - no period at the end;
 - no single word on the last line, no short word (a, the, and, of, in, for, your…) at the end of a line, no hyphenated or split words (see Foundations, Typography; `nbsp()` handles the first two);
-- gradient highlight on one key phrase only, where the block allows it.
+- gradient highlight on one key phrase only, where the block allows it;
+- heading styles are for headings only. A lead, statement or description that runs to three lines or more is set in P big (or P), even when it should stand out.
 
 Before you hand over a page, read every heading at 1440, 768 and 390 px wide and check these line breaks.
 

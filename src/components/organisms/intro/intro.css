@@ -25,11 +25,11 @@
   font-weight: var(--fw-bold);
 }
 
+/* A lead, not a heading: P big (Figma Brand/P Big) */
 .dac-intro__statement {
-  font-size: var(--fs-h4);
-  line-height: var(--lh-h4);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-heading);
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+  font-weight: var(--fw-regular);
 }
 
 /* Tablet and desktop: challenge and solution side by side, 4 columns each */
