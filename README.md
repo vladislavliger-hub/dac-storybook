@@ -44,13 +44,14 @@ Each component folder holds `<name>.js` (a function that returns HTML), `<name>.
 - [Motion](docs/motion.md): hover, press and scroll reveal.
 - [Usage rules](docs/usage-rules.md): building a page, content limits, responsive behaviour, accessibility.
 - [Astro handoff](docs/handoff-astro.md): porting a component to Astro.
+- [Figma map](docs/figma-map.md): Figma frames, components and tokens matched to the stories and the code.
 - [Contributing](CONTRIBUTING.md): code conventions.
 
 In short: 12 / 8 / 4 column grid, Nunito Sans, the Infomotion palette 1:1, the gradient as an accent only, sharp corners (pill buttons and 8 px fields only), no shadows except the button glow, Lucide icons with a 2 px stroke, WCAG AA.
 
 ## Design source
 
-Figma file "Blog and Case Study Covers Design" (access on request): the Eye Tracking service page for desktop and mobile, the hero variants and the button system (variant C, "Glow outline + gradient arrow"). Component stories name the Figma node they come from, for example the button states table 905:4869, the breadcrumb 918:5107, the hero 969:1156 and the contact form 918:5463. Text is copied from Figma verbatim.
+Figma file "Blog and Case Study Covers Design" (access on request): the Eye Tracking service page for desktop and mobile, the hero variants and the button system (variant C, "Glow outline + gradient arrow"). Component stories name the Figma node they come from, for example the button states table 905:4869, the breadcrumb 918:5107, the hero 969:1164 and the contact form 918:5463. Text is copied from Figma verbatim. The full Figma-to-code map (every block of the Eye Tracking page, the library components and the tokens) is in [docs/figma-map.md](docs/figma-map.md).
 
 ## Status
 

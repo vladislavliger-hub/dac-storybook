@@ -78,7 +78,7 @@ export default {
           "Variants: content full or short; image photo or gradient cover. Photos get no tint or overlay (the Cool Blue tint was dropped). " +
           "The `image.overlay` slot takes extra markup inside the image frame, for example the AI image label (WIP). " +
           "Content limits: H1 2 lines (about 45 characters), one highlighted phrase, description about 160 characters, eyebrow about 32 characters, 2 or 3 stats, one primary button. " +
-          "Figma 969:1164 (component set), 969:4833 (in context), 918:5558 (mobile). Catalogue module: `hero-page`.",
+          "Figma 969:1164 (component set: Breakpoint × Content × Image), 969:4833 (states in context). Map: docs/figma-map.md. Catalogue module: `hero-page`.",
       },
     },
   },

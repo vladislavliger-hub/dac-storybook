@@ -17,7 +17,7 @@ export default defineMain({
       order: [
         "Introduction",
         "Docs",
-        ["Decisions", "Foundations", "Buttons", "Motion", "Usage rules", "Astro handoff"],
+        ["Decisions", "Foundations", "Buttons", "Motion", "Usage rules", "Figma map", "Astro handoff"],
         "Foundations",
         ["Colors", "Typography", "Spacing and radius", "Grid", "Gradient", "Icons", "Motion"],
         "Atoms",

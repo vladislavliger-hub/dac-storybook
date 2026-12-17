@@ -69,18 +69,18 @@ Never:
 
 One family: **Nunito Sans** (self-hosted with `@fontsource/nunito-sans`, no Google Fonts CDN for GDPR).
 
-| Style | Desktop | Tablet | Mobile | Weight | Line height |
-|---|---|---|---|---|---|
-| H1 | 48 | 40 | 34 | 600 | 1.15 |
-| H2 | 36 | 32 | 28 | 600 | 1.2 |
-| H3 | 28 | 26 | 24 | 600 | 1.25 |
-| H4 | 22 | 22 | 20 | 600 | 1.3 |
-| H5 | 18 | 18 | 18 | 700 | 1.35 |
-| P big | 22 | 20 | 18 | 400 | 1.45 |
-| P | 17 | 17 | 16 | 400 | 1.55 |
-| Caption | 13 | 13 | 13 | 400 | 1.45 |
-| Label (eyebrow) | 13 | 13 | 12 | 700, uppercase, +0.08em | 1.4 |
-| Button | 14 | 14 | 14 | 700 | 1 |
+| Style | Desktop | Tablet | Mobile | Weight | Line height | Figma text style |
+|---|---|---|---|---|---|---|
+| H1 | 48 | 40 | 36 | 600 | 1.15 | Brand/H1 (mobile frames: Brand/H2) |
+| H2 | 36 | 32 | 28 | 600 | 1.15 | Brand/H2 (mobile frames: Brand/H3) |
+| H3 | 28 | 26 | 24 | 600 | 1.15 | Brand/H3 |
+| H4 | 22 | 22 | 22 | 600 | 1.15 | Brand/H4 |
+| H5 | 18 | 18 | 18 | 700 | 1.15 | Brand/H5 |
+| P big | 22 | 20 | 18 | 400 | 1.4 | Brand/P Big |
+| P | 17 | 17 | 17 | 400 | 1.55 | Brand/P Base |
+| Caption | 13 | 13 | 13 | 400 | 1.45 | Brand/Caption |
+| Label (eyebrow) | 13 | 13 | 13 | 700, uppercase, +0.08em | 1.45 | Brand/Label |
+| Button | 14 | 14 | 14 | 700 | 1 | Web/Button |
 
 Rules:
 

@@ -3,7 +3,7 @@ import { eyebrow as eyebrowAtom } from "../../atoms/eyebrow/eyebrow.js";
 import { button } from "../../atoms/button/button.js";
 import { stat } from "../../molecules/stat/stat.js";
 import { asset } from "../../../utils/asset.js";
-import { cx, highlight as highlightPhrase, nbsp } from "../../../utils/html.js";
+import { cx, highlight as highlightPhrase } from "../../../utils/html.js";
 
 const DEFAULT_IMAGE = {
   src: asset("hero/eye-tracking.webp"),
@@ -30,7 +30,7 @@ const DEFAULT_STATS = [
  *   position overrides object-position; overlay is extra markup inside the image frame (for example the AI image label)
  * @param {{src: string, kind?: "photo"|"cover"}|null} [props.imageMobile=null] art direction: replaces the image
  *   on mobile and tablet (stacked layout, below 1280 px), for example a colored cover when the desktop shows a photo
- *   (Figma mobile 918:5558). The img keeps the alt text of props.image.
+ *   (Figma 969:1164, Breakpoint=Mobile). The img keeps the alt text of props.image.
  * @param {string} [props.eyebrow="Deep Tech · Computer Vision"] about 32 characters, empty hides it
  * @param {string} [props.title="Custom AI Eye Tracking Software Development"] H1, 2 lines, about 45 characters, no period
  * @param {string} [props.highlight="AI Eye Tracking"] one phrase of the title (1 to 3 words) in the gradient
@@ -68,7 +68,8 @@ export const hero = ({
     `<div class="dac-container"><div class="dac-grid dac-hero__grid">` +
     `<div class="dac-hero__text">` +
     (eyebrow ? eyebrowAtom({ text: eyebrow, mode: "dark", marker: false, className: "dac-hero__eyebrow" }) : "") +
-    `<h1 class="dac-hero__title dac-h1">${nbsp(highlightPhrase(title, highlight))}</h1>` +
+    // No non-breaking space here: at 36 px on a 390 px screen "Software Development" would not fit on one line.
+    `<h1 class="dac-hero__title dac-h1">${highlightPhrase(title, highlight)}</h1>` +
     (full && description ? `<p class="dac-hero__description dac-p-big">${description}</p>` : "") +
     (cta && cta.label
       ? `<div class="dac-hero__cta">${button({ label: cta.label, href: cta.href || "#", kind: "primary", mode: "dark" })}</div>`

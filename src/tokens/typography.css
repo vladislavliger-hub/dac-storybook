@@ -11,29 +11,31 @@
   --tracking-heading: -0.01em;
   --tracking-label: 0.08em;
 
-  /* Mobile sizes */
-  --fs-h1: 34px;
+  /* Mobile sizes (Figma mobile frames: hero H1 36, section headings 28, body 17, eyebrow 13).
+     Figma variables: collection Typography, modes Mobile / Tablet / Desktop. */
+  --fs-h1: 36px;
   --fs-h2: 28px;
   --fs-h3: 24px;
-  --fs-h4: 20px;
+  --fs-h4: 22px;
   --fs-h5: 18px;
   --fs-p-big: 18px;
-  --fs-p: 16px;
+  --fs-p: 17px;
   --fs-small: 14px;   /* UI text: breadcrumb, form labels */
   --fs-caption: 13px;
-  --fs-label: 12px;   /* eyebrow, uppercase */
+  --fs-label: 13px;   /* eyebrow, uppercase */
   --fs-button: 14px;
 
+  /* Line heights from the style guide: headings 1.15, P Big 1.4, body 1.55, caption 1.45 */
   --lh-h1: 1.15;
-  --lh-h2: 1.2;
-  --lh-h3: 1.25;
-  --lh-h4: 1.3;
-  --lh-h5: 1.35;
-  --lh-p-big: 1.45;
+  --lh-h2: 1.15;
+  --lh-h3: 1.15;
+  --lh-h4: 1.15;
+  --lh-h5: 1.15;
+  --lh-p-big: 1.4;
   --lh-p: 1.55;
   --lh-small: 1.6;
   --lh-caption: 1.45;
-  --lh-label: 1.4;
+  --lh-label: 1.45;
   --lh-button: 1;
 }
 
@@ -42,10 +44,7 @@
     --fs-h1: 40px;
     --fs-h2: 32px;
     --fs-h3: 26px;
-    --fs-h4: 22px;
     --fs-p-big: 20px;
-    --fs-p: 17px;
-    --fs-label: 13px;
   }
 }
 
