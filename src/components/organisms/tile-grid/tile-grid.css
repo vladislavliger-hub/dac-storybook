@@ -1,0 +1,117 @@
+/* Tile grid (Figma: Four commitments 1108:2695 / 1114:3039, Legal frame 1111:2346 / 1114:3083,
+   Start options 1108:2411 / 1114:2967) and the tile used on its own (Pricing incentives card).
+   Flat tiles, no radius, no shadow. Tile fill = the opposite of the section ground. */
+
+/* Lead in P big in the stacked layout (Figma: P Big on desktop, P on mobile) */
+.dac-tile-grid--stacked .dac-section-heading__lead {
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+}
+
+/* Split: H2 in H3 size from tablet up (Figma 28 px on desktop and mobile) */
+@media (min-width: 768px) {
+  .dac-tile-grid--split .dac-section-heading__title {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+}
+
+.dac-tile-grid__list {
+  --col: 1 / -1;
+  --col-md: 1 / -1;
+  --col-lg: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+}
+
+@media (min-width: 768px) {
+  .dac-tile-grid__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-tile-grid__list {
+    grid-template-columns: repeat(var(--_cols, 4), minmax(0, 1fr));
+  }
+
+  .dac-tile-grid--split .dac-tile-grid__list {
+    --col-lg: 5 / -1;
+  }
+}
+
+/* Tile */
+.dac-tile {
+  --_fill: var(--color-surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background-color: var(--_fill);
+  color: var(--text-primary);
+}
+
+.dac-section--sunken .dac-tile {
+  --_fill: var(--color-surface);
+}
+
+@media (min-width: 1280px) {
+  .dac-tile {
+    padding: var(--space-6);
+  }
+}
+
+/* Line icon, 32 px, 2 px stroke, Cool Blue (as Benefits) */
+.dac-tile__icon {
+  display: flex;
+  color: var(--color-cool-blue);
+}
+
+.dac-tile__eyebrow {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.dac-tile__title {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-tile__title--h4 {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+}
+
+.dac-tile__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* Real lists: bullets and numbers in the text colour (the tile prefix beats the base reset ul[class]) */
+.dac-tile .dac-tile__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+}
+
+.dac-tile .dac-tile__list--ordered {
+  list-style: decimal;
+}
+
+.dac-tile__list li {
+  padding-inline-start: var(--space-1);
+}

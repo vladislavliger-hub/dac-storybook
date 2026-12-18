@@ -1,0 +1,57 @@
+/* Contact · intro (Figma IT Audit 983:1053 desktop, 986:1093 mobile).
+   Intro in columns 1 to 4, the Contact form panel in columns 5 to 12 on desktop (the panel and the
+   form come from contact.css). Tablet and mobile: intro above the form. */
+.dac-contact-intro__intro {
+  --col-lg: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  margin-block-end: var(--heading-gap);
+  color: var(--text-primary);
+}
+
+.dac-contact-intro__title {
+  max-width: 100%;
+}
+
+.dac-contact-intro__statements,
+.dac-contact-intro__reach {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Figma Brand/P Bold */
+.dac-contact-intro__statement {
+  max-width: 75ch;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  font-weight: var(--fw-bold);
+}
+
+/* Figma Brand/P Base: a regular lead (PoC) */
+.dac-contact-intro__lead {
+  max-width: 75ch;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* White section (TensorFlow, PoC): the fields sit on the page, no panel */
+.dac-contact-intro--plain .dac-contact__panel {
+  padding: 0;
+  background-color: transparent;
+}
+
+/* Figma uses #7A7A7A for the email line, 4.1:1 on #F6F6F7 (below AA for 17 px text): Ink Soft as in Contact */
+.dac-contact-intro__email-line {
+  color: var(--text-secondary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+@media (min-width: 1280px) {
+  .dac-contact-intro__intro {
+    margin-block-end: 0;
+  }
+}

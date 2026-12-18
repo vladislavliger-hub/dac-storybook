@@ -1,0 +1,271 @@
+/* Responsibility matrix (Figma 1108:2489 desktop, 1114:2576 mobile).
+   Tablet and mobile: a list of rows with the bars as wrapping chips (step visible).
+   Desktop: a Gantt-style table in a white card; bars span the steps they cover (colspan).
+   Bars: DAC = brand gradient with white label (as Figma, see the contrast note in the story docs),
+   Client = white with a 1 px ink outline, Client decision = 8 px ink diamond + label, no box. */
+
+.dac-matrix__heading .dac-section-heading__lead {
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+}
+
+/* Legend */
+.dac-matrix__legend {
+  --col: 1 / -1;
+  --col-md: 1 / -1;
+  --col-lg: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-block-end: var(--space-6);
+  color: var(--text-primary);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-matrix__keys {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dac-matrix__key {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dac-matrix__swatch {
+  flex: none;
+  width: var(--space-6);
+  height: var(--space-4);
+}
+
+.dac-matrix__swatch--dac {
+  background: var(--gradient-brand);
+}
+
+.dac-matrix__swatch--client {
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+.dac-matrix__diamond {
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  background-color: var(--color-ink);
+  transform: rotate(45deg);
+}
+
+.dac-matrix__key .dac-matrix__diamond {
+  margin-inline: calc(var(--space-1) / 2);
+}
+
+/* The note only applies to the table with empty cells (desktop) */
+.dac-matrix__note {
+  display: none;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .dac-matrix__keys {
+    flex-direction: row;
+    gap: var(--space-6);
+  }
+}
+
+/* Card and table: list layout below desktop */
+.dac-matrix__card {
+  --col: 1 / -1;
+  --col-md: 1 / -1;
+  --col-lg: 1 / -1;
+  min-width: 0;
+}
+
+.dac-matrix__table {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-primary);
+}
+
+.dac-matrix__head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.dac-matrix__body {
+  display: block;
+}
+
+.dac-matrix__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.dac-matrix__body .dac-matrix__row:first-child {
+  padding-block-start: 0;
+}
+
+.dac-matrix__label {
+  flex-basis: 100%;
+  margin-block-end: var(--space-1);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  font-weight: var(--fw-regular);
+  text-align: start;
+}
+
+.dac-matrix__cell {
+  display: flex;
+  padding: 0;
+}
+
+.dac-matrix__cell:empty {
+  display: none;
+}
+
+.dac-matrix__pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Bars */
+.dac-matrix__bar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-5);
+  padding-inline: var(--space-2);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dac-matrix__bar--dac {
+  background: var(--gradient-brand);
+  color: var(--color-white);
+}
+
+.dac-matrix__bar--client {
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.dac-matrix__bar--decision {
+  padding-inline: 0;
+  color: var(--color-ink);
+}
+
+/* Desktop: the table */
+@media (min-width: 1280px) {
+  .dac-matrix__legend {
+    margin-block-end: var(--heading-gap);
+  }
+
+  .dac-matrix__note {
+    display: block;
+  }
+
+  .dac-matrix__card {
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+  }
+
+  .dac-section:not(.dac-section--sunken) .dac-matrix__card {
+    background-color: var(--color-surface-2);
+  }
+
+  .dac-matrix__table {
+    display: table;
+    table-layout: fixed;
+  }
+
+  .dac-matrix__head {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .dac-matrix__body {
+    display: table-row-group;
+  }
+
+  .dac-matrix__row {
+    display: table-row;
+    padding: 0;
+  }
+
+  /* Header: Label style, ink, 1 px ink line */
+  .dac-matrix__col {
+    padding: 0 var(--space-3) var(--space-3);
+    border-block-end: 1px solid var(--border-strong);
+    font-size: var(--fs-label);
+    line-height: var(--lh-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tracking-label);
+    text-align: start;
+    text-transform: uppercase;
+  }
+
+  /* Row label column: 300 of 1200 px in Figma; steps share the rest */
+  .dac-matrix__col:first-child {
+    width: 25%;
+    padding-inline-start: 0;
+  }
+
+  .dac-matrix__num {
+    margin-inline-end: 0.4em;
+  }
+
+  .dac-matrix__label {
+    display: table-cell;
+    height: calc(var(--space-8) - var(--space-2)); /* min 56 px */
+    margin: 0;
+    padding-block: var(--space-2);
+    padding-inline-end: var(--space-4);
+    vertical-align: middle;
+  }
+
+  .dac-matrix__cell,
+  .dac-matrix__cell:empty {
+    display: table-cell;
+    padding: var(--space-3);
+    border-inline-start: 1px solid var(--border-subtle);
+    vertical-align: middle;
+  }
+
+  .dac-matrix__pair {
+    flex-direction: column;
+  }
+
+  .dac-matrix__bar--dac,
+  .dac-matrix__bar--client {
+    display: flex;
+    width: 100%;
+  }
+
+  /* The step shows in the column header on desktop */
+  .dac-matrix__when {
+    display: none;
+  }
+}

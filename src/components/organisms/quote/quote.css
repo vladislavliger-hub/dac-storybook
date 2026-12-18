@@ -1,0 +1,138 @@
+/* Quote (testimonial, variant A). Figma 1145:2806 (desktop, card 1142:2817), 1145:2807 (mobile).
+   A dark card inside the page margins; the portrait runs to the card edge without padding.
+   Mobile: portrait on top, text below. Tablet: portrait in columns 1 to 3, text in 4 to 8.
+   Desktop: the card is a subgrid of the 12 columns, portrait 1 to 4, text 6 to 11. */
+
+/* Joined: follows a section on the same ground (BOT: Team stories). No top padding, and the card
+   moves up into the previous section's bottom padding so the gap is one heading gap (48 / 40 / 32). */
+.dac-section.dac-quote--joined {
+  padding-block-start: 0;
+  margin-block-start: calc(var(--heading-gap) - var(--section-pad));
+}
+
+.dac-quote__card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.dac-quote__portrait {
+  position: relative;
+  aspect-ratio: 358 / 320;
+  overflow: hidden;
+  background-color: var(--color-ink-soft);
+}
+
+.dac-quote__portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dac-quote__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-5);
+}
+
+/* Lucide quote, gradient stroke: 40 px on mobile, 48 px from tablet up (2 px stroke at both sizes) */
+.dac-quote__mark {
+  display: flex;
+}
+
+.dac-quote__mark svg {
+  width: calc(var(--space-6) + var(--space-2));
+  height: calc(var(--space-6) + var(--space-2));
+  stroke-width: 1.2;
+}
+
+/* The quote in heading size (H4 on mobile, H3 from tablet up); it is not a heading */
+.dac-quote__text {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: pretty;
+}
+
+.dac-quote__person {
+  display: flex;
+  flex-direction: column;
+}
+
+.dac-quote__name {
+  color: var(--text-primary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  font-weight: var(--fw-bold);
+}
+
+.dac-quote__role {
+  color: var(--text-secondary);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+@media (min-width: 768px) {
+  .dac-quote__card {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  .dac-quote__portrait {
+    grid-column: 1 / span 3;
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .dac-quote__content {
+    grid-column: 4 / -1;
+    gap: var(--space-6);
+    padding: var(--space-7) var(--space-6) var(--space-7) 0;
+  }
+
+  .dac-quote__card--no-portrait .dac-quote__content {
+    grid-column: 1 / -1;
+    padding-inline-start: var(--space-6);
+  }
+
+  .dac-quote__mark svg {
+    width: var(--space-7);
+    height: var(--space-7);
+    stroke-width: 1;
+  }
+
+  .dac-quote__text {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-quote__card {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  .dac-quote__portrait {
+    grid-column: 1 / span 4;
+  }
+
+  /* Text in columns 6 to 11; column 5 and 12 stay as air */
+  .dac-quote__content {
+    grid-column: 6 / span 6;
+    padding: var(--space-8) 0;
+  }
+
+  .dac-quote__card--no-portrait .dac-quote__content {
+    grid-column: 2 / span 8;
+    padding-inline-start: 0;
+  }
+}

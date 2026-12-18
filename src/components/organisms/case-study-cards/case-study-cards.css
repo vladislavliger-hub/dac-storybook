@@ -1,0 +1,135 @@
+/* Case study cards (PoC Computer Vision, Figma 997:5301 desktop, 998:5544 mobile).
+   Desktop: 3 cards of 4 columns. Tablet: 2 per row. Mobile: 1 per row.
+   Cover photo at the cover ratio 1200 x 680 (docs/foundations.md, Images), cropped with
+   object-fit; white body: tags in the label style (13 px bold uppercase, Ink soft) and the title
+   in H4 size. The title link covers the whole card. */
+
+.dac-case-cards .dac-case-cards__heading {
+  --col-lg: 1 / -1;
+}
+
+.dac-case-cards__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+}
+
+.dac-case-cards__item {
+  display: flex;
+  min-width: 0;
+}
+
+.dac-case-cards__card {
+  --_card-ground: var(--color-surface);
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--radius-none);
+  background-color: var(--_card-ground);
+  color: var(--color-ink);
+}
+
+.dac-case-cards--on-default .dac-case-cards__card {
+  --_card-ground: var(--color-surface-2);
+}
+
+.dac-case-cards__media {
+  position: relative;
+  aspect-ratio: 1200 / 680;
+  overflow: hidden;
+}
+
+.dac-case-cards__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dac-case-cards__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.dac-case-cards__tags {
+  color: var(--color-ink-soft);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.dac-case-cards__title {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: pretty;
+}
+
+/* Card with a link: the title link covers the whole card */
+.dac-case-cards__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dac-case-cards__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.dac-case-cards__card--link {
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: outline-color var(--duration-fast) var(--ease-standard);
+}
+
+.dac-case-cards__card--link:hover {
+  outline-color: var(--color-ink-soft);
+}
+
+.dac-case-cards__card--link:hover .dac-case-cards__link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.dac-case-cards__link:focus-visible {
+  outline: none;
+}
+
+.dac-case-cards__card--link:has(.dac-case-cards__link:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dac-case-cards__card--link {
+    transition:
+      outline-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+
+  .dac-case-cards__card--link:hover {
+    transform: translateY(var(--motion-lift));
+  }
+}
+
+@media (min-width: 768px) {
+  .dac-case-cards__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-case-cards__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

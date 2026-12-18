@@ -1,0 +1,459 @@
+/* BOT timeline (scroll states). Figma 1125:2663 (desktop), 1125:3045 (mobile), states 1125:2738.
+   Mobile and tablet: a sticky bar with the two payroll lanes and a segmented progress line, the steps
+   as cards below. Desktop: the rail (columns 1 to 3) and the steps (columns 4 to 12) share one row per
+   step, so the dots and the people tokens sit level with their step. Each step row is a subgrid of the
+   page grid; in a card the head takes 3 columns and the text starts on column 7.
+   States per step (classes set by the render function and by initBotTimeline):
+   is-done (sunken), is-active (ink, 4 px gradient bar), is-next (white, Ink Soft text). */
+
+.dac-bot-timeline {
+  color: var(--text-primary);
+}
+
+/* Heading: H2 with the gradient phrase, lead in P (P big from tablet up) */
+.dac-bot-timeline__heading {
+  --col-lg: 1 / span 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The heading column (8 of 12 on desktop) sets the line length */
+.dac-bot-timeline__lead {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* Replay: secondary button with the rotate icon in front of the label. Hidden until the
+   animation runs (initBotTimeline removes the attribute). */
+.dac-bot-timeline__actions {
+  display: flex;
+  margin-block-start: var(--space-4);
+}
+
+.dac-bot-timeline__actions[hidden] {
+  display: none;
+}
+
+/* Pinned (desktop, set by initBotTimeline when the block fits the viewport): the block sticks
+   while the spacer under it scrolls by, about 60vh per step. */
+.dac-bot-timeline.is-pinned .dac-bot-timeline__pin {
+  position: sticky;
+  inset-block-start: var(--_pin-top, 0);
+}
+
+.dac-bot-timeline__spacer {
+  height: 0;
+}
+
+.dac-bot-timeline.is-pinned .dac-bot-timeline__spacer {
+  height: calc((var(--_steps, 5) - 1) * 60vh);
+}
+
+/* Lane labels: Label style, Ink Soft */
+.dac-bot-timeline__lane-label {
+  color: var(--color-ink-soft);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* Mobile and tablet: payroll bar and progress segments, sticky at the top of the screen */
+.dac-bot-timeline__lanes {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block-start: var(--heading-gap);
+  padding-block-end: var(--space-4);
+  background-color: var(--surface-ground);
+}
+
+.dac-bot-timeline__bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background-color: var(--color-surface-2);
+}
+
+.dac-bot-timeline__zone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+}
+
+.dac-bot-timeline__zone--yours {
+  border-inline-start: 1px solid var(--color-line);
+}
+
+.dac-bot-timeline__zone-people {
+  display: flex;
+  min-height: var(--space-6);
+}
+
+.dac-bot-timeline__segments {
+  display: grid;
+  grid-template-columns: repeat(var(--_steps, 5), minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.dac-bot-timeline__segment {
+  position: relative;
+  height: var(--space-1);
+  overflow: hidden;
+  background-color: var(--color-line);
+}
+
+.dac-bot-timeline__segment::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.dac-bot-timeline__segment:is(.is-done, .is-active)::after {
+  transform: none;
+}
+
+/* People tokens: a group per step and lane, only the current one is shown */
+.dac-bot-timeline__people {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dac-bot-timeline__people.is-current {
+  display: flex;
+}
+
+.dac-bot-timeline__tokens {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+.dac-bot-timeline__token {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+}
+
+/* A role still to hire: dashed outline */
+.dac-bot-timeline__token--slot {
+  border: 1px dashed var(--color-muted);
+  background-color: var(--color-surface);
+}
+
+/* On the DAC payroll: gradient disc, white person */
+.dac-bot-timeline__token--dac {
+  background: var(--gradient-brand);
+  color: var(--color-white);
+}
+
+/* On your payroll: ink outline */
+.dac-bot-timeline__token--you {
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.dac-bot-timeline__people-label {
+  color: var(--color-ink);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-bot-timeline__people--muted .dac-bot-timeline__people-label {
+  color: var(--color-ink-soft);
+}
+
+/* Steps */
+.dac-bot-timeline__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The rail is the desktop view of the lanes */
+.dac-bot-timeline__rail {
+  display: none;
+}
+
+.dac-bot-timeline__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-block-end: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* Active step: 4 px gradient bar on the left edge (drawn over the card, so the text does not move) */
+.dac-bot-timeline__card::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--space-1);
+  background: var(--gradient-brand);
+  opacity: 0;
+}
+
+.dac-bot-timeline__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.dac-bot-timeline__eyebrow {
+  color: var(--color-ink-soft);
+}
+
+.dac-bot-timeline__tag {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-bot-timeline__text {
+  max-width: 75ch;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* Done: sunken */
+.dac-bot-timeline__step.is-done .dac-bot-timeline__card {
+  background-color: var(--color-surface-2);
+}
+
+/* Active: ink card, white text, faint eyebrow, outlined tag */
+.dac-bot-timeline__step.is-active .dac-bot-timeline__card {
+  border-block-end-color: var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.dac-bot-timeline__step.is-active .dac-bot-timeline__card::before {
+  opacity: 1;
+}
+
+.dac-bot-timeline__step.is-active .dac-bot-timeline__eyebrow {
+  color: var(--color-faint);
+}
+
+.dac-bot-timeline__step.is-active .dac-bot-timeline__tag {
+  border-color: var(--color-faint);
+  background-color: transparent;
+  color: var(--color-white);
+}
+
+/* Next: white, Ink Soft title and text */
+.dac-bot-timeline__step.is-next .dac-bot-timeline__card {
+  color: var(--color-ink-soft);
+}
+
+/* State changes animate only while the timeline runs (initBotTimeline adds is-enhanced) */
+@media (prefers-reduced-motion: no-preference) {
+  .dac-bot-timeline.is-enhanced :is(.dac-bot-timeline__card, .dac-bot-timeline__eyebrow, .dac-bot-timeline__tag) {
+    transition:
+      background-color var(--duration-slow) var(--ease-standard),
+      border-color var(--duration-slow) var(--ease-standard),
+      color var(--duration-slow) var(--ease-standard);
+  }
+
+  .dac-bot-timeline.is-enhanced .dac-bot-timeline__card::before {
+    transition: opacity var(--duration-slow) var(--ease-standard);
+  }
+
+  .dac-bot-timeline.is-enhanced :is(.dac-bot-timeline__line, .dac-bot-timeline__segment::after, .dac-bot-timeline__dot) {
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+}
+
+@media (min-width: 768px) {
+  .dac-bot-timeline__lead {
+    font-size: var(--fs-p-big);
+    line-height: var(--lh-p-big);
+  }
+
+  /* Cards: head in 3 columns, text in 5 (each row is a subgrid of the page grid) */
+  .dac-bot-timeline__steps,
+  .dac-bot-timeline__step,
+  .dac-bot-timeline__card {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  .dac-bot-timeline__steps {
+    row-gap: var(--space-2);
+  }
+
+  .dac-bot-timeline__step,
+  .dac-bot-timeline__card {
+    grid-column: 1 / -1;
+  }
+
+  .dac-bot-timeline__card {
+    align-items: start;
+    row-gap: var(--space-3);
+  }
+
+  .dac-bot-timeline__head {
+    grid-column: 1 / span 3;
+  }
+
+  .dac-bot-timeline__text {
+    grid-column: 4 / -1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-bot-timeline__heading {
+    align-self: end;
+  }
+
+  .dac-bot-timeline__actions {
+    --col-lg: 9 / -1;
+    align-self: end;
+    justify-content: flex-end;
+    margin-block-start: 0;
+  }
+
+  /* The rail replaces the bar */
+  .dac-bot-timeline__lanes {
+    display: none;
+  }
+
+  .dac-bot-timeline__steps {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+    row-gap: 0;
+    margin-block-start: var(--heading-gap);
+  }
+
+  .dac-bot-timeline__step {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  .dac-bot-timeline__card {
+    grid-column: 4 / -1;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  /* Rail cell of one step: grey line, progress line, dot and the people tokens, 24 px from the line */
+  .dac-bot-timeline__rail {
+    position: relative;
+    grid-column: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-inline-start: var(--space-5);
+  }
+
+  .dac-bot-timeline__rail::before,
+  .dac-bot-timeline__line {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--space-2) - 1px);
+    width: 2px;
+  }
+
+  .dac-bot-timeline__rail::before {
+    background-color: var(--color-line);
+  }
+
+  /* Progress: one segment per row; the colors continue the brand gradient from row to row */
+  .dac-bot-timeline__line {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--gradient-brand-end) var(--_from, 0%), var(--gradient-brand-start)),
+      color-mix(in srgb, var(--gradient-brand-end) var(--_to, 100%), var(--gradient-brand-start))
+    );
+    transform: scaleY(0);
+    transform-origin: center top;
+  }
+
+  .dac-bot-timeline__step.is-done .dac-bot-timeline__line {
+    transform: none;
+  }
+
+  .dac-bot-timeline__step.is-active .dac-bot-timeline__line {
+    transform: scaleY(0.5);
+  }
+
+  /* Dot: 8 px ink (done), 8 px grey (next), 16 px gradient with a white ring (active) */
+  .dac-bot-timeline__dot {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    width: var(--space-4);
+    height: var(--space-4);
+    margin-block-start: calc(var(--space-4) / -2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-line);
+    transform: scale(0.5);
+  }
+
+  .dac-bot-timeline__step.is-done .dac-bot-timeline__dot {
+    background-color: var(--color-ink);
+  }
+
+  .dac-bot-timeline__step.is-active .dac-bot-timeline__dot {
+    border: 3px solid var(--color-surface);
+    background: var(--gradient-brand);
+    transform: none;
+  }
+
+  /* "Our payroll" sits at the top of the first row */
+  .dac-bot-timeline__lane-label--ours {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--space-5);
+  }
+
+  /* The Your payroll lane starts under a divider in its first row */
+  .dac-bot-timeline__rail--yours {
+    justify-content: flex-start;
+  }
+
+  .dac-bot-timeline__lane-label--yours {
+    align-self: stretch;
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--color-muted);
+  }
+
+  .dac-bot-timeline__rail--yours .dac-bot-timeline__people {
+    margin-block-start: var(--space-5);
+  }
+
+  .dac-bot-timeline__rail .dac-bot-timeline__token {
+    width: calc(var(--space-6) + var(--space-2));
+    height: calc(var(--space-6) + var(--space-2));
+  }
+}

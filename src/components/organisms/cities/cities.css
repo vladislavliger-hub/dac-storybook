@@ -1,0 +1,164 @@
+/* Cities (Figma 1111:2401 desktop, 1115:2537 mobile). Sunken section; every part is 48 / 40 / 32 px
+   apart (--heading-gap). Facts cards variant G, both white; the table is compareGrid in a white card. */
+
+.dac-cities__heading .dac-section-heading__lead {
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+}
+
+.dac-cities__photo,
+.dac-cities__text,
+.dac-cities__cards,
+.dac-cities__subtitle {
+  margin-block-end: var(--heading-gap);
+}
+
+/* Photo: full width, 1536 x 582 ratio, no radius, no tint */
+.dac-cities__photo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dac-cities__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1536 / 582;
+  object-fit: cover;
+}
+
+.dac-cities__note {
+  color: var(--text-secondary);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-cities__text {
+  --col-lg: 1 / span 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--text-primary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* Facts cards (variant G) */
+.dac-cities__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+}
+
+@media (min-width: 1280px) {
+  .dac-cities__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dac-cities__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  color: var(--text-primary);
+}
+
+@media (min-width: 1280px) {
+  .dac-cities__card {
+    padding: var(--space-6);
+  }
+}
+
+.dac-cities__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Stat value in H2 size (36 desktop, 28 mobile) */
+.dac-cities__stat-value {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-cities__stat-label {
+  color: var(--text-secondary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-cities__strip {
+  display: block;
+  height: calc(var(--space-1) / 2); /* 2 px */
+  background: var(--gradient-brand);
+}
+
+.dac-cities__card-title,
+.dac-cities__subtitle {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-cities__subtitle {
+  color: var(--text-primary);
+}
+
+.dac-cities__card-text {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* Dated facts: value column, text and source; hairline between rows */
+.dac-cities__facts {
+  display: flex;
+  flex-direction: column;
+}
+
+.dac-cities__fact {
+  display: grid;
+  grid-template-columns: var(--space-8) minmax(0, 1fr); /* 64 px value column */
+  gap: var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-3);
+}
+
+.dac-cities__fact + .dac-cities__fact {
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.dac-cities__fact-value {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-cities__fact-copy {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-1) / 2);
+}
+
+.dac-cities__fact-text {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+@media (min-width: 1280px) {
+  .dac-cities__fact {
+    grid-template-columns: var(--space-9) minmax(0, 1fr); /* 96 px */
+    gap: var(--space-5);
+    padding-block: var(--space-4);
+  }
+
+  .dac-cities__fact-value {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+}

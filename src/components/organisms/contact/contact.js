@@ -47,6 +47,9 @@ export const CONTACT_MESSAGES = {
  * @param {string} [props.submitLabel="Submit"]
  * @param {string} [props.idPrefix="contact"] prefix of every field id (unique per page)
  * @param {string} [props.labelledBy=""] id of the heading that names the form
+ * @param {string} [props.note=""] HTML under the submit button (e.g. the reCAPTCHA note); empty hides it
+ * A field with an `html` string is placed as it is (custom fields such as the phone with a
+ * country code or role chips, see Organisms / Shortlist form); add `wide: true` to its own class.
  */
 export const contactForm = ({
   fields = CONTACT_FIELDS,
@@ -57,30 +60,34 @@ export const contactForm = ({
   submitLabel = "Submit",
   idPrefix = "contact",
   labelledBy = "",
+  note = "",
 } = {}) =>
   `<div class="dac-contact__panel" data-reveal>` +
   `<form class="dac-contact__form" action="${action}" method="${method}"${labelledBy ? ` aria-labelledby="${labelledBy}"` : ""}>` +
   `<div class="dac-contact__fields">` +
   fields
     .map((field) =>
-      formField({
-        id: `${idPrefix}-${field.name}`,
-        name: field.name,
-        label: field.label,
-        control: field.control || "input",
-        type: field.type || "text",
-        required: Boolean(field.required),
-        autocomplete: field.autocomplete || "",
-        options: field.options,
-        rows: field.rows || 4,
-        value: values[field.key] ?? "",
-        error: errors[field.key] || "",
-        className: cx("dac-contact__field", field.wide && "dac-contact__field--wide"),
-      }),
+      field.html
+        ? field.html
+        : formField({
+            id: `${idPrefix}-${field.name}`,
+            name: field.name,
+            label: field.label,
+            control: field.control || "input",
+            type: field.type || "text",
+            required: Boolean(field.required),
+            autocomplete: field.autocomplete || "",
+            options: field.options,
+            rows: field.rows || 4,
+            value: values[field.key] ?? "",
+            error: errors[field.key] || "",
+            className: cx("dac-contact__field", field.wide && "dac-contact__field--wide"),
+          }),
     )
     .join("") +
   `</div>` +
   `<div class="dac-contact__actions">${button({ kind: "submit", label: submitLabel, className: "dac-contact__submit" })}</div>` +
+  (note ? `<p class="dac-contact__note">${note}</p>` : "") +
   `</form>` +
   `</div>`;
 

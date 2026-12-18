@@ -1,0 +1,152 @@
+/* Shortlist form (Figma 1112:2434 desktop, 1115:2647 mobile).
+   Intro in columns 1 to 4, the form (Contact form panel) in columns 5 to 12 on desktop.
+   Fields and controls come from Contact, form-field and the atoms; only the intro, the phone row
+   and the role chips are styled here. These styles are the spec for the embedded HubSpot form
+   (see the HubSpot mapping in the story docs). */
+
+.dac-shortlist__intro {
+  --col-lg: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-4) + var(--space-1)); /* 20 */
+  margin-block-end: var(--space-6);
+  color: var(--text-primary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-shortlist__intro .dac-shortlist__heading {
+  margin-block-end: 0;
+}
+
+/* H2 in H3 size from tablet up (Figma 28 px on desktop and mobile) */
+@media (min-width: 768px) {
+  .dac-shortlist__heading .dac-section-heading__title {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+}
+
+.dac-shortlist .dac-shortlist__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+}
+
+.dac-shortlist__list li {
+  padding-inline-start: var(--space-1);
+}
+
+.dac-shortlist__form {
+  --col-lg: 5 / -1;
+  min-width: 0;
+}
+
+/* On a white section the white panel keeps its padding (Figma 36, here 32) */
+.dac-shortlist__form .dac-contact__panel {
+  padding: calc(var(--space-4) + var(--space-1)); /* 20, Figma mobile */
+}
+
+@media (min-width: 768px) {
+  .dac-shortlist__form .dac-contact__panel {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-shortlist__intro {
+    margin-block-end: 0;
+  }
+}
+
+.dac-section--sunken .dac-shortlist__form .dac-contact__panel {
+  background-color: var(--color-surface);
+}
+
+/* Phone: country code select and the number on one row */
+.dac-shortlist__phone {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-2);
+}
+
+/* Role chips: real checkboxes, the label is the chip */
+.dac-shortlist__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dac-shortlist__roles > .dac-shortlist__chips {
+  margin-block-start: var(--space-3);
+}
+
+.dac-chip {
+  position: relative;
+  display: flex;
+}
+
+/* The input stays focusable and readable by screen readers; the label draws the chip */
+.dac-chip__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dac-chip__label {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--field-height);
+  padding: var(--space-2) calc(var(--space-3) + var(--space-1) / 2); /* 8 / 14 */
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.dac-chip__input:hover + .dac-chip__label {
+  border-color: var(--color-ink);
+}
+
+.dac-chip__input:checked + .dac-chip__label {
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.dac-chip__input:focus-visible + .dac-chip__label {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.dac-chip__input[aria-invalid="true"] + .dac-chip__label {
+  border-color: var(--color-coral);
+}
+
+@media (forced-colors: active) {
+  .dac-chip__input:checked + .dac-chip__label {
+    border-width: 2px;
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+.dac-shortlist__noscript {
+  color: var(--text-primary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}

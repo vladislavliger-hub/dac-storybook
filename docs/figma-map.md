@@ -43,6 +43,46 @@ Each top-level layer of the page frames has the name of its Storybook block.
 
 Code paths are under `src/components/`. Tablet has no Figma frame: it follows the rules in [Usage rules](usage-rules.md) and the Tablet stories.
 
+## Other service pages
+
+Four more pages in the **New proposal** page, each with the current site on the left and the proposal on the right. In Storybook: **Pages/IT Audit**, **Pages/TensorFlow**, **Pages/PoC Computer Vision**, **Pages/Build-Operate-Transfer**. The blocks they add are described in [Service page blocks](service-blocks.md).
+
+| Page | Desktop | Mobile | Storybook |
+|---|---|---|---|
+| End-to-End DevOps IT Audit | 980:4670 | 984:963 | Pages/IT Audit |
+| TensorFlow Development Services | 990:4913 | 993:5123 | Pages/TensorFlow |
+| PoC Development in Computer Vision | 995:5226 | 998:5423 | Pages/PoC Computer Vision |
+| Build-Operate-Transfer (BOT) in Poland | 1102:2259 | 1102:2260 | Pages/Build-Operate-Transfer |
+
+| Figma layer | Desktop | Mobile | Storybook | Code |
+|---|---|---|---|---|
+| IT · Hidden risks, What you get | 980:4743, 980:4789 | 984:1106, 984:1146 | Organisms/Feature tiles | `organisms/feature-tiles` |
+| IT · Expert CTA | 980:4824 | 984:1176 | Organisms/Expert CTA | `organisms/expert-cta` |
+| IT · Process | 981:1062 | 986:963 | Organisms/Process (wide) | `organisms/process` |
+| IT · Team | 983:975 | 986:1043 | Organisms/Team (rows) | `organisms/team` |
+| IT · Trusted by | 983:1037 | 986:1077 | Organisms/Trusted by split | `organisms/trusted-by-split` |
+| IT, PoC, BOT · CTA bar | 983:1030, 995:5421, 1112:2524 | 986:1070, 998:5537, 1115:2739 | Organisms/CTA bar | `organisms/cta-bar` |
+| IT, TF, PoC · Contact | 983:1053, 992:5240, 997:5476 | 986:1093, 994:5391, 998:5640 | Organisms/Contact intro | `organisms/contact-intro` |
+| TF · Intro | 990:4987 | 993:5144 | Organisms/Intro with photo | `organisms/intro-media` |
+| TF · CTA talk | 990:5023 | 993:5177 | Organisms/Expert CTA (with text) | `organisms/expert-cta` |
+| TF · Services, Industries, Use cases, Why DAC | 990:5035, 991:5010, 992:5009, 992:5090 | 993:5191, 994:5143, 994:5181, 994:5247 | Organisms/Applications | `organisms/applications` |
+| TF · Case studies | 991:4985 | 993:5237 | Organisms/Case study (list) | `organisms/case-study` |
+| TF, PoC, BOT · FAQ | 992:5213, 997:5436, 1112:2531 | 994:5364, 998:5601, 1115:2746 | Organisms/FAQ | `organisms/faq` |
+| PoC · Success stories | 997:5301 | 998:5544 | Organisms/Case study cards | `organisms/case-study-cards` |
+| BOT · Hero with phases | 1123:4459 | 1123:4506, 1112:2825 | Organisms/Hero (with phases) | `organisms/hero` |
+| BOT · Timeline (states 1125:2738) | 1125:2663 | 1125:3045 | Organisms/BOT timeline | `organisms/bot-timeline` |
+| BOT · Teams built in Poland | 1107:2377 | 1112:2880 | Organisms/Team stories | `organisms/team-stories` |
+| BOT · Quote | 1145:2806 | 1145:2807 | Organisms/Quote | `organisms/quote` |
+| BOT · Compare models | 1108:2311 | 1112:2940 | Organisms/Compare table | `organisms/compare-table` |
+| BOT · Start options, Commitments, Legal frame | 1108:2411, 1108:2695, 1111:2346 | 1114:2967, 1114:3039, 1114:3083 | Organisms/Tile grid | `organisms/tile-grid` |
+| BOT · Vetting | 1125:3431 | 1125:3485 | Organisms/Vetting | `organisms/vetting` |
+| BOT · Who does what | 1108:2489 | 1114:2576 | Organisms/Responsibility matrix | `organisms/responsibility-matrix` |
+| BOT · Pricing | 1111:2324 | 1114:3062 | Organisms/Pricing | `organisms/pricing` |
+| BOT · Certificates | 1111:2392 | 1115:2527 | Organisms/Certificates (with title) | `organisms/certificates` |
+| BOT · Cities | 1111:2401 | 1115:2537 | Organisms/Cities | `organisms/cities` |
+| BOT · City shortlist form | 1112:2434 | 1115:2647 | Organisms/Shortlist form | `organisms/shortlist-form` |
+| BOT · CTA plan your team | 1112:2582 | 1115:2796 | Organisms/Expert (BOT CTA) | `organisms/expert` |
+
 ## Library components
 
 | Figma component (📚 Library) | Properties | Storybook | Call |

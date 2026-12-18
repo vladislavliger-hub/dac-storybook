@@ -9,6 +9,7 @@
 .dac-expert__card {
   --_card: var(--color-surface);
   --_pad: var(--space-5);
+  position: relative;
   display: grid;
   grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
   column-gap: var(--grid-gutter);
@@ -88,6 +89,48 @@
   padding-inline: var(--_pad);
 }
 
+/* Name and role: " · " on one line; with person-break the role goes on its own line on mobile */
+.dac-expert__card--person-break .dac-expert__separator {
+  display: none;
+}
+
+.dac-expert__card--person-break .dac-expert__role {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .dac-expert__card--person-break :is(.dac-expert__separator, .dac-expert__role) {
+    display: inline;
+  }
+}
+
+/* DAC ornament (ink at 6% in the file), clipped by the card, behind the text (Figma 1112:2582:
+   402 px past the right edge on desktop, 358 px below the portrait on mobile) */
+.dac-expert__card--ornament {
+  overflow: hidden;
+}
+
+.dac-expert__ornament {
+  position: absolute;
+  inset-block-start: calc(var(--space-9) * 2 - var(--space-2)); /* 184 */
+  inset-inline-end: calc(var(--space-9) * -1); /* 96 past the edge */
+  width: calc(var(--space-9) * 4 - var(--space-6)); /* 352 */
+  height: auto;
+  pointer-events: none;
+}
+
+.dac-expert__card--ornament > :not(.dac-expert__ornament) {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .dac-expert__ornament {
+    inset-block-start: var(--space-2);
+    inset-inline-end: calc(var(--space-9) * -1 - var(--space-2)); /* 104 past the edge */
+    width: calc(var(--space-9) * 4 + var(--space-2) + var(--space-1) / 2); /* 402 */
+  }
+}
+
 @media (min-width: 768px) {
   .dac-expert__card {
     --_pad: var(--space-6);
@@ -143,5 +186,14 @@
 @media (min-width: 1280px) {
   .dac-expert__card {
     --_pad: var(--space-7);
+  }
+
+  /* Narrow portrait: columns 1 to 2, text from column 3 */
+  .dac-expert__card--narrow-photo .dac-expert__photo {
+    grid-column: 1 / span 2;
+  }
+
+  .dac-expert__card--narrow-photo :is(.dac-expert__person, .dac-expert__title, .dac-expert__text, .dac-expert__actions) {
+    grid-column: 3 / -1;
   }
 }

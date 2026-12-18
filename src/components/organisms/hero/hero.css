@@ -66,6 +66,83 @@
   object-position: var(--_focus, 50% 50%);
 }
 
+/* Buttons: primary and an optional secondary next to it; the secondary wraps below on narrow screens */
+.dac-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Phase overlay (BOT, Figma 1144:2817 desktop, 1144:2839 mobile): a dark plate on the bottom
+   edge of the image, across its full width, with one progress line and one cell per phase.
+   The progress line is the gradient under every phase but the last, white under the last one.
+   Mobile: phase titles only (short titles where given). Tablet and desktop: title and text. */
+.dac-hero__phases {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 1;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.dac-hero__phases-progress,
+.dac-hero__phases-list {
+  display: grid;
+  grid-template-columns: repeat(var(--_phases, 4), minmax(0, 1fr));
+}
+
+.dac-hero__phases-bar {
+  grid-column: 1 / -2;
+  height: var(--space-1);
+  background: var(--gradient-brand);
+}
+
+.dac-hero__phases-bar--outcome {
+  grid-column: -2 / -1;
+  background: var(--color-white);
+}
+
+.dac-hero__phases-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-hero__phase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+}
+
+.dac-hero__phase + .dac-hero__phase {
+  border-inline-start: 1px solid var(--color-faint);
+}
+
+.dac-hero__phase-title {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-bold);
+}
+
+.dac-hero__phase-full,
+.dac-hero__phase-text,
+.dac-hero__phase-people {
+  display: none;
+}
+
+.dac-hero__phase-text {
+  color: var(--color-faint);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-hero__phase-people {
+  gap: var(--space-1);
+}
+
 /* Stats row (content full): hairline divider across the whole screen */
 .dac-hero__stats-band {
   border-top: 1px solid var(--border-subtle);
@@ -76,11 +153,51 @@
   row-gap: var(--space-5);
 }
 
+/* Stats without icons (BOT, Figma 1112:2825): side by side on mobile too, 2 columns each;
+   a long value wraps instead of running out of its columns */
+.dac-hero__stats--plain .dac-hero__stat {
+  --col: span 2;
+}
+
+.dac-hero__stats--plain .dac-stat__value {
+  white-space: normal;
+}
+
 @media (min-width: 768px) {
   .dac-hero__text {
     --col-md: 1 / span 6;
     gap: var(--space-6);
     padding-block: var(--section-pad) var(--space-7);
+  }
+
+  .dac-hero__cta {
+    gap: var(--space-4);
+  }
+
+  /* Phase overlay: title in P bold and the text (or the people icons) under it */
+  .dac-hero__phase {
+    padding: var(--space-5);
+  }
+
+  .dac-hero__phase-title {
+    font-size: var(--fs-p);
+    line-height: var(--lh-p);
+  }
+
+  .dac-hero__phase-full {
+    display: inline;
+  }
+
+  .dac-hero__phase-short {
+    display: none;
+  }
+
+  .dac-hero__phase-text {
+    display: block;
+  }
+
+  .dac-hero__phase-people {
+    display: flex;
   }
 
   /* Stats in a row: 2 stats take 4 columns each */

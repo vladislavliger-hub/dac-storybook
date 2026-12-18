@@ -44,6 +44,45 @@ export const TEAM_MEMBERS = [
   },
 ];
 
+/** Members of the IT Audit page (Figma 983:975 desktop, 986:1043 mobile). Portraits are centred in the slot. */
+export const TEAM_MEMBERS_IT = [
+  {
+    name: "Adrian Nicoś",
+    bio: "More than 16 years of experience in software design and development. Strong background in the following areas: Design systems, Kubernetes, AWS, Java, DevOps, Team leadership, Clean Code and TDD, Continuous integration and deployment, Agile approach. Passionate about solving technical challenges, particularly those related to system performance.",
+    image: asset("team/adrian-nicos.webp"),
+    width: 730,
+    height: 822,
+    focus: "50% 50%",
+  },
+  {
+    name: "Mateusz Mielewczyk",
+    bio: "DevOps Engineer focused on Kubernetes-based cluster technologies, always open to different tasks and new challenges. Experienced in working with complex microservice ecosystems and AWS cloud environment.",
+    image: asset("team/mateusz-mielewczyk.webp"),
+    width: 730,
+    height: 973,
+    focus: "50% 50%",
+  },
+  {
+    name: "Marek Kobosko",
+    bio: "DevOps Engineer with 5 years of corporate experience in system management, solutions automation and pipelines development. Proficient with cloud based systems, networking and architecture maintenance. Fascinated about artificial intelligence solutions.",
+    image: asset("team/marek-kobosko.webp"),
+    width: 730,
+    height: 761,
+    focus: "50% 50%",
+  },
+];
+
+/** Props of the IT Audit team section: 3 vertical cards with a lead, on the sunken ground. */
+export const TEAM_IT = {
+  title: "Talk to DevOps Experts, not Salespeople",
+  lead: "Throughout the IT audit, you’ll work directly with senior DevOps engineers. Experienced, practical, and focused on results.",
+  members: TEAM_MEMBERS_IT,
+  layout: "columns",
+  ground: "sunken",
+};
+
+export const TEAM_LAYOUTS = ["rows", "columns"];
+
 /**
  * Person card: portrait with the name on the photo (H3) and the bio beside it (below on mobile).
  * An optional link sits at the bottom of the bio. The card itself is not a link.
@@ -75,15 +114,18 @@ export const personCard = ({ name, bio, image, alt, width, height, focus = "50% 
   `</li>`;
 
 /**
- * Team: stacked section heading and person cards. Desktop 2 x 2 horizontal cards,
- * tablet 1 per row (horizontal, keeps the bio above 40 characters per line), mobile stacked.
- * Figma 918:5249 (desktop), 918:5679 (mobile).
+ * Team: stacked section heading and person cards.
+ * rows (Eye Tracking, Figma 918:5249 / 918:5679): desktop 2 x 2 horizontal cards.
+ * columns (IT Audit, Figma 983:975 / 986:1043): desktop 3 vertical cards in a row, 4 columns each,
+ * portrait on top (10:9) and the bio below.
+ * Both: tablet 1 horizontal card per row (keeps the bio above 40 characters per line), mobile stacked.
  *
  * @param {object} props
  * @param {string} [props.title] max 2 lines on desktop, no period
  * @param {string} [props.highlight=""] optional gradient phrase in the title (1 to 3 words)
  * @param {string} [props.lead=""] optional intro under the title
- * @param {Array<object>} [props.members] 2 or 4 members (see personCard)
+ * @param {Array<object>} [props.members] rows: 2 or 4 members; columns: 3 (or 6) members (see personCard)
+ * @param {"rows"|"columns"} [props.layout="rows"] horizontal cards 2 per row, or vertical cards 3 per row (desktop)
  * @param {"default"|"sunken"} [props.ground="default"] white ground with #F6F6F7 cards, or sunken with white cards
  * @param {string} [props.id="team-title"] id of the H2, used by aria-labelledby
  * @param {string} [props.className=""]
@@ -93,11 +135,18 @@ export const team = ({
   highlight = "",
   lead = "",
   members = TEAM_MEMBERS,
+  layout = "rows",
   ground = "default",
   id = "team-title",
   className = "",
 } = {}) =>
-  `<section class="${cx("dac-section", ground === "sunken" && "dac-section--sunken dac-team--sunken", "dac-team", className)}" aria-labelledby="${id}">` +
+  `<section class="${cx(
+    "dac-section",
+    ground === "sunken" && "dac-section--sunken dac-team--sunken",
+    "dac-team",
+    layout === "columns" && "dac-team--columns",
+    className,
+  )}" aria-labelledby="${id}">` +
   `<div class="dac-container"><div class="dac-grid">` +
   sectionHeading({ title, highlight, lead, layout: "stacked", id }) +
   `<ul class="dac-team__cards">` +

@@ -16,6 +16,19 @@
   margin-block-end: var(--space-5);
 }
 
+/* Visible title (BOT page): H2 in H4 size, the same gap above the badges as under the hairline */
+.dac-certificates__title {
+  --col: 1 / -1;
+  --col-md: 1 / -1;
+  --col-lg: 1 / -1;
+  margin-block-end: var(--space-5);
+  color: var(--text-primary);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
 .dac-certificates__list {
   display: grid;
   grid-template-columns: repeat(3, var(--_badge));
@@ -41,7 +54,8 @@
 }
 
 @media (min-width: 768px) {
-  .dac-certificates .dac-certificates__divider {
+  .dac-certificates .dac-certificates__divider,
+  .dac-certificates__title {
     margin-block-end: var(--space-6);
   }
 
@@ -57,7 +71,8 @@
 }
 
 @media (min-width: 1280px) {
-  .dac-certificates .dac-certificates__divider {
+  .dac-certificates .dac-certificates__divider,
+  .dac-certificates__title {
     margin-block-end: var(--space-7);
   }
 }

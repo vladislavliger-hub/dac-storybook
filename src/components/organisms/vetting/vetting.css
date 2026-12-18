@@ -1,0 +1,226 @@
+/* Vetting (Figma 1125:3431 desktop, 1125:3485 mobile).
+   Step tiles, then a row with the timing milestones and the AI setup note under a hairline. */
+
+.dac-vetting__heading .dac-section-heading__lead {
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+}
+
+/* Steps: 1 per row on mobile, 2 on tablet, 3 on desktop */
+.dac-vetting__steps {
+  --col: 1 / -1;
+  --col-md: 1 / -1;
+  --col-lg: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+}
+
+@media (min-width: 768px) {
+  .dac-vetting__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-vetting__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dac-vetting__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: calc(var(--space-4) + var(--space-1)); /* 20, Figma mobile */
+  background-color: var(--color-surface-2);
+  color: var(--text-primary);
+}
+
+.dac-section--sunken .dac-vetting__step {
+  background-color: var(--color-surface);
+}
+
+@media (min-width: 768px) {
+  .dac-vetting__step {
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+}
+
+.dac-vetting__label {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.dac-vetting__step-text {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* The client's own step: ink panel, white bold text */
+.dac-vetting__step--final,
+.dac-section--sunken .dac-vetting__step--final {
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.dac-vetting__step--final .dac-vetting__label {
+  color: var(--color-faint);
+}
+
+.dac-vetting__step--final .dac-vetting__step-text {
+  font-weight: var(--fw-bold);
+}
+
+/* Row under the steps: hairline on top, timing and AI note */
+.dac-vetting__more {
+  --col: 1 / -1;
+  --col-md: 1 / -1;
+  --col-lg: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space-6) + var(--space-2)); /* 40 */
+  margin-block-start: var(--heading-gap);
+  padding-block-start: var(--heading-gap);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 1280px) {
+  .dac-vetting__more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+  }
+}
+
+.dac-vetting__timing,
+.dac-vetting__note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  color: var(--text-primary);
+}
+
+.dac-vetting__note {
+  gap: var(--space-4);
+}
+
+/* H3 in H4 size */
+.dac-vetting__subtitle {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.dac-vetting__text {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-vetting__caption {
+  color: var(--text-secondary);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+/* Milestones. Mobile: vertical timeline (10 px track column with the dot and a 2 px line). */
+.dac-vetting__milestones {
+  display: flex;
+  flex-direction: column;
+}
+
+.dac-vetting__milestone {
+  display: grid;
+  grid-template-columns: calc(var(--space-2) + var(--space-1) / 2) minmax(0, 1fr); /* 10 px track */
+  column-gap: var(--space-4);
+}
+
+.dac-vetting__track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 10 px dot; the last milestone has the brand gradient */
+.dac-vetting__dot {
+  flex: none;
+  width: calc(var(--space-2) + var(--space-1) / 2);
+  height: calc(var(--space-2) + var(--space-1) / 2);
+  margin-block-start: calc(var(--space-2) - var(--space-1) / 2); /* centred on the first line */
+  border-radius: 50%;
+  background-color: var(--color-ink);
+}
+
+.dac-vetting__milestone:last-child .dac-vetting__dot {
+  background: var(--gradient-brand);
+}
+
+/* Line from the dot to the next milestone */
+.dac-vetting__milestone:not(:last-child) .dac-vetting__track::after {
+  content: "";
+  flex: 1;
+  width: calc(var(--space-1) / 2);
+  background-color: var(--border-subtle);
+}
+
+.dac-vetting__copy {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-1) / 2);
+  padding-block-end: calc(var(--space-4) + var(--space-1)); /* 20 */
+}
+
+.dac-vetting__milestone:last-child .dac-vetting__copy {
+  padding-block-end: 0;
+}
+
+.dac-vetting__when {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+}
+
+.dac-vetting__what {
+  color: var(--text-secondary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* Tablet and desktop: milestones in a row on a horizontal track */
+@media (min-width: 768px) {
+  .dac-vetting__milestones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+  }
+
+  .dac-vetting__milestone {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3);
+  }
+
+  .dac-vetting__track {
+    flex-direction: row;
+    align-items: center;
+    height: calc(var(--space-2) + var(--space-1) / 2);
+  }
+
+  .dac-vetting__dot {
+    margin-block-start: 0;
+  }
+
+  .dac-vetting__milestone:not(:last-child) .dac-vetting__track::after {
+    width: auto;
+    height: calc(var(--space-1) / 2);
+  }
+
+  .dac-vetting__copy {
+    padding-block-end: 0;
+  }
+}

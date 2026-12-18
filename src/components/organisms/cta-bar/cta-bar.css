@@ -1,0 +1,54 @@
+/* CTA bar (Figma IT 983:1030 / 986:1070, PoC 995:5421 / 998:5537, BOT 1112:2524 / 1115:2739).
+   A compact band: 48 px above and below at every breakpoint, the bar across the content width.
+   Mobile: text above the button, 24 px padding. Tablet and desktop: text left, button right,
+   32 px padding, both vertically centred. Sharp corners, no shadow. */
+.dac-section.dac-cta-bar {
+  padding-block: var(--space-7);
+}
+
+.dac-cta-bar__bar {
+  --_bar: var(--color-surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background-color: var(--_bar);
+  color: var(--text-primary);
+}
+
+/* Sunken section: the bar turns white */
+.dac-cta-bar--sunken .dac-cta-bar__bar {
+  --_bar: var(--color-surface);
+}
+
+/* Dark: ink bar (dac-theme-dark sets the text colors) */
+.dac-cta-bar--dark .dac-cta-bar__bar {
+  --_bar: var(--color-ink);
+}
+
+.dac-cta-bar__text {
+  max-width: 75ch;
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+  font-weight: var(--fw-regular);
+}
+
+.dac-cta-bar__action {
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  .dac-cta-bar__bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: var(--space-6);
+  }
+
+  .dac-cta-bar__text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}

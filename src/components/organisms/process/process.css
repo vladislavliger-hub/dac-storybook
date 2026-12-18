@@ -1,8 +1,12 @@
-/* Process: intro and step cards. Figma 918:5286 (desktop), 918:5715 (mobile).
-   Desktop: intro in columns 1 to 4, cards in columns 5 to 12. Every card is a subgrid of the
-   page grid, so the head sits in the first 3 of its columns and the text starts on a column line
-   (Figma: head 260 px, text 476 px at 1440).
-   Tablet (not designed): intro above, cards across 8 columns with the same head / text split.
+/* Process: intro and step cards. Figma 918:5286 (desktop), 918:5715 (mobile);
+   wide layout: IT Audit 981:1062 (desktop), 986:963 (mobile).
+   split, desktop: intro in columns 1 to 4, cards in columns 5 to 12. Every card is a subgrid of
+   the page grid, so the head sits in the first 3 of its columns and the text starts on a column
+   line (Figma: head 260 px, text 476 px at 1440).
+   wide, desktop: title above, cards across 12 columns; head 4 columns, body 8 columns (Figma:
+   head 368 px, body 792 px); sub-item illustrations take the first 2 body columns (188 px).
+   Tablet (not designed): intro above; split cards keep head and text side by side, wide cards
+   stack the head above the body.
    Mobile: intro and cards stacked, card content in one column. */
 .dac-process {
   --_card: var(--color-surface);
@@ -73,9 +77,74 @@
   color: var(--color-cool-blue);
 }
 
+/* Illustrations (4:3): 160 px wide on mobile and tablet (Figma 986:994), 2 columns on desktop */
+.dac-process__illustration,
+.dac-process__item-image {
+  width: calc(5 * var(--space-6));
+  max-width: 100%;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.dac-process__illustration img,
+.dac-process__item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dac-process__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
 .dac-process__text {
+  max-width: 75ch;
   font-size: var(--fs-p);
   line-height: var(--lh-p);
+}
+
+/* "What’s included:" (Figma Brand/P Bold) */
+.dac-process__list-title {
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  font-weight: var(--fw-bold);
+}
+
+/* base.css removes list styles from classed lists (ul[class]); this one keeps its bullets */
+/* No ch limit: list points are short, the 8-column body keeps the line length (Figma 981:1062) */
+.dac-process__body .dac-process__list {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+/* Sub-items (IT Audit step 2): illustration, title and text */
+.dac-process__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-process__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.dac-process__item-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
 }
 
 @media (min-width: 768px) {
@@ -90,11 +159,13 @@
     row-gap: var(--space-4);
   }
 
+  /* The card is a subgrid; its own column gap stays the page gutter so text starts on a column line */
   .dac-process__step {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: repeat(8, minmax(0, 1fr));
     grid-template-columns: subgrid;
+    column-gap: var(--grid-gutter);
     align-items: start;
     padding: var(--space-6);
   }
@@ -103,13 +174,95 @@
     grid-column: 1 / span 3;
   }
 
-  .dac-process__text {
+  .dac-process__body {
     grid-column: 4 / -1;
+  }
+
+  /* wide: head above the body on tablet */
+  .dac-process--wide .dac-process__head,
+  .dac-process--wide .dac-process__body {
+    grid-column: 1 / -1;
+  }
+
+  /* Sub-items: illustration beside the text */
+  .dac-process__item {
+    display: grid;
+    grid-template-columns: calc(5 * var(--space-6)) minmax(0, 1fr);
+    column-gap: var(--grid-gutter);
+  }
+
+  .dac-process__items {
+    gap: var(--space-4);
   }
 }
 
 @media (min-width: 1280px) {
   .dac-process__intro {
     margin-block-end: 0;
+  }
+
+  /* wide: title above the cards, in columns 1 to 8 */
+  .dac-process--wide .dac-process__intro {
+    --col-lg: 1 / span 8;
+    margin-block-end: var(--heading-gap);
+  }
+
+  .dac-process--wide .dac-process__steps {
+    --col-lg: 1 / -1;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  .dac-process--wide .dac-process__step {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+  }
+
+  .dac-process--wide .dac-process__head {
+    grid-column: 1 / span 4;
+  }
+
+  /* The body is a subgrid of its 8 columns, so sub-item illustrations take exactly 2 */
+  .dac-process--wide .dac-process__body {
+    display: grid;
+    grid-column: 5 / -1;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+    column-gap: var(--grid-gutter);
+    row-gap: var(--space-4);
+    align-content: start;
+  }
+
+  .dac-process--wide .dac-process__body > * {
+    grid-column: 1 / -1;
+  }
+
+  /* Head illustration: 2 page columns wide. The head is 4 columns minus the card padding. */
+  .dac-process--wide .dac-process__illustration {
+    width: calc((100% + var(--space-6) - var(--grid-gutter)) / 2);
+  }
+
+  .dac-process--wide .dac-process__items {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+    column-gap: var(--grid-gutter);
+    row-gap: var(--space-4);
+  }
+
+  .dac-process--wide .dac-process__item {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: subgrid;
+    column-gap: var(--grid-gutter);
+  }
+
+  .dac-process--wide .dac-process__item-image {
+    grid-column: 1 / span 2;
+    width: 100%;
+  }
+
+  .dac-process--wide .dac-process__item-copy {
+    grid-column: 3 / -1;
   }
 }

@@ -18,6 +18,9 @@ export const BUTTON_STATES = ["default", "hover", "focus", "active", "disabled",
  * @param {"default"|"hover"|"focus"|"active"|"disabled"|"loading"} [props.state="default"]
  *   forces a state for documentation; real :hover, :focus-visible and :active work without it
  * @param {"button"|"submit"|"reset"} [props.type] button type; defaults to "submit" for kind submit
+ * @param {boolean} [props.arrow=true] show the short gradient arrow (primary, secondary, link). Per button:
+ *   false drops it where the block asks for a plain button (BOT hero "Or ask for a free city shortlist").
+ *   Submit keeps its send icon and loading its spinner.
  * @param {string} [props.className=""] extra classes
  */
 export const button = ({
@@ -27,6 +30,7 @@ export const button = ({
   mode = "light",
   state = "default",
   type,
+  arrow = true,
   className = "",
 } = {}) => {
   // Links are never disabled (docs/buttons.md, States).
@@ -42,10 +46,16 @@ export const button = ({
     className,
   );
 
-  const iconMarkup = loading ? spinnerIcon() : kind === "submit" ? sendIcon() : arrowShort({ gradient: true });
+  const iconMarkup = loading
+    ? spinnerIcon()
+    : kind === "submit"
+      ? sendIcon()
+      : arrow
+        ? arrowShort({ gradient: true })
+        : "";
   const inner =
     `<span class="dac-button__label">${label}</span>` +
-    `<span class="dac-button__icon" aria-hidden="true">${iconMarkup}</span>`;
+    (iconMarkup ? `<span class="dac-button__icon" aria-hidden="true">${iconMarkup}</span>` : "");
 
   if (href) {
     return disabled

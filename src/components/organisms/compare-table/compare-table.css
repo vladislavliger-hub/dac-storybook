@@ -1,0 +1,326 @@
+/* Compare table (Figma 1108:2311 desktop, 1112:2940 mobile; also the Cities table 1111:2439 / 1115:2614).
+   One <table> with ARIA table roles, so CSS can change its layout without losing the semantics.
+   Desktop: every row is a 12-column grid and each cell spans its column's `--_span` (3 + 3 + 2 + 2 + 2).
+   Tablet (not designed): compact tables (up to 3 columns) keep the columns, sized in proportion to the
+   spans (`--_template`); wider tables keep the mobile cards.
+   Mobile: the table becomes one card per row; the column headers are visually hidden and every
+   answer shows its column label (aria-hidden, the table roles already name the column).
+   The highlighted column has the sunken fill and the 4 px gradient strip on its header; on mobile it
+   is a box with a 2 px gradient bar on the left, filled with the opposite of the section ground. */
+
+.dac-compare-table__intro {
+  --col-lg: 1 / span 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block-end: var(--heading-gap);
+}
+
+/* The heading sits inside the intro column; the column sets the spacing */
+.dac-compare-table__intro .dac-compare-table__heading {
+  margin-block-end: 0;
+}
+
+.dac-compare-table__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--text-primary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-compare-table__action {
+  display: flex;
+  margin-block-start: var(--heading-gap);
+}
+
+/* Table frame. --_hl: highlighted column on tablet and desktop; --_box: highlighted answer on mobile. */
+.dac-compare-table__frame {
+  --_hl: var(--color-surface-2);
+  --_box: var(--color-surface-2);
+  min-width: 0;
+}
+
+.dac-section--sunken .dac-compare-table__frame {
+  --_box: var(--color-surface);
+}
+
+.dac-compare-table__table {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-primary);
+}
+
+/* Mobile: column headers are read by screen readers only */
+.dac-compare-table__head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.dac-compare-table__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dac-compare-table__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.dac-compare-table__cell {
+  display: block;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  font-weight: var(--fw-regular);
+  text-align: start;
+  vertical-align: top;
+}
+
+/* Row header: H5 on mobile, P bold from tablet up */
+.dac-compare-table__cell--row {
+  color: var(--text-primary);
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-bold);
+}
+
+/* Other answers: label and value side by side (Figma: 120 px label, 226 px value) */
+.dac-compare-table__cell:not(.dac-compare-table__cell--row, .dac-compare-table__cell--hl) {
+  display: grid;
+  grid-template-columns: calc(var(--space-9) + var(--space-5)) minmax(0, 1fr); /* 120 px label column */
+  column-gap: var(--space-3);
+  align-items: start;
+}
+
+.dac-compare-table__label {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* Only one other answer (Cities table): label above the value, bold */
+.dac-compare-table__frame--stacked .dac-compare-table__cell:not(.dac-compare-table__cell--row, .dac-compare-table__cell--hl) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.dac-compare-table__frame--stacked .dac-compare-table__label {
+  font-weight: var(--fw-bold);
+}
+
+/* Highlighted answer: box with the gradient bar */
+.dac-compare-table__cell--hl {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-3) var(--space-3) calc(var(--space-3) + var(--space-1) / 2);
+  background-color: var(--_box);
+  color: var(--text-primary);
+  font-weight: var(--fw-bold);
+}
+
+.dac-compare-table__body .dac-compare-table__cell--hl::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: calc(var(--space-1) / 2); /* 2 px */
+  background: var(--gradient-brand);
+}
+
+.dac-compare-table__cell--hl .dac-compare-table__label {
+  color: var(--text-primary);
+  font-weight: var(--fw-bold);
+}
+
+/* Table layout: from 768 px for compact tables (up to 3 columns, Cities), from 1280 px for all
+   (Compare models has 5 columns, too narrow on tablet, so it keeps the cards there). */
+@media (min-width: 768px) {
+  .dac-compare-table__frame--compact .dac-compare-table__head {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .dac-compare-table__frame--compact .dac-compare-table__body {
+    display: block;
+  }
+
+  .dac-compare-table__frame--compact .dac-compare-table__row {
+    display: grid;
+    grid-template-columns: var(--_template);
+    gap: 0 var(--grid-gutter);
+    padding: 0;
+  }
+
+  .dac-compare-table__frame--compact .dac-compare-table__row--head {
+    border-block-end-color: var(--border-strong);
+  }
+
+  .dac-compare-table__frame--compact .dac-compare-table__cell,
+  .dac-compare-table__frame--compact .dac-compare-table__cell:not(.dac-compare-table__cell--row, .dac-compare-table__cell--hl) {
+    display: block;
+    padding-block: var(--space-4);
+  }
+
+  .dac-compare-table__frame--compact .dac-compare-table__label {
+    display: none;
+  }
+
+  /* Column headers: Label style */
+  .dac-compare-table__frame--compact .dac-compare-table__head .dac-compare-table__cell {
+    padding-block: var(--space-5);
+    color: var(--text-secondary);
+    font-size: var(--fs-label);
+    line-height: var(--lh-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .dac-compare-table__frame--compact .dac-compare-table__cell--row {
+    font-size: var(--fs-p);
+    line-height: var(--lh-p);
+  }
+
+  .dac-compare-table__frame--compact .dac-compare-table__cell--hl {
+    padding-inline: var(--space-4);
+    background-color: var(--_hl);
+    color: var(--text-primary);
+  }
+
+  .dac-compare-table__frame--compact .dac-compare-table__body .dac-compare-table__cell--hl::before {
+    content: none;
+  }
+
+  /* 4 px gradient strip on top of the highlighted column */
+  .dac-compare-table__frame--compact .dac-compare-table__head .dac-compare-table__cell--hl::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: var(--space-1);
+    background: var(--gradient-brand);
+  }
+
+  /* White card around the table (Cities, on the sunken ground) */
+  .dac-compare-table__frame--compact.dac-compare-table__frame--panel {
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+  }
+
+  .dac-compare-table__frame--compact.dac-compare-table__frame--panel .dac-compare-table__body .dac-compare-table__row:last-child {
+    border-block-end: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-compare-table__frame .dac-compare-table__head {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .dac-compare-table__frame .dac-compare-table__body {
+    display: block;
+  }
+
+  .dac-compare-table__frame .dac-compare-table__row {
+    display: grid;
+    grid-template-columns: var(--_template);
+    gap: 0 var(--grid-gutter);
+    padding: 0;
+  }
+
+  .dac-compare-table__frame .dac-compare-table__row--head {
+    border-block-end-color: var(--border-strong);
+  }
+
+  .dac-compare-table__frame .dac-compare-table__cell,
+  .dac-compare-table__frame .dac-compare-table__cell:not(.dac-compare-table__cell--row, .dac-compare-table__cell--hl) {
+    display: block;
+    padding-block: var(--space-4);
+  }
+
+  .dac-compare-table__frame .dac-compare-table__label {
+    display: none;
+  }
+
+  /* Column headers: Label style */
+  .dac-compare-table__frame .dac-compare-table__head .dac-compare-table__cell {
+    padding-block: var(--space-5);
+    color: var(--text-secondary);
+    font-size: var(--fs-label);
+    line-height: var(--lh-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .dac-compare-table__frame .dac-compare-table__cell--row {
+    font-size: var(--fs-p);
+    line-height: var(--lh-p);
+  }
+
+  .dac-compare-table__frame .dac-compare-table__cell--hl {
+    padding-inline: var(--space-4);
+    background-color: var(--_hl);
+    color: var(--text-primary);
+  }
+
+  .dac-compare-table__frame .dac-compare-table__body .dac-compare-table__cell--hl::before {
+    content: none;
+  }
+
+  /* 4 px gradient strip on top of the highlighted column */
+  .dac-compare-table__frame .dac-compare-table__head .dac-compare-table__cell--hl::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: var(--space-1);
+    background: var(--gradient-brand);
+  }
+
+  /* White card around the table (Cities, on the sunken ground) */
+  .dac-compare-table__frame.dac-compare-table__frame--panel {
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+  }
+
+  .dac-compare-table__frame.dac-compare-table__frame--panel .dac-compare-table__body .dac-compare-table__row:last-child {
+    border-block-end: 0;
+  }
+
+  /* Desktop: rows on the 12-column grid, cells span their column (spans add up to 12) */
+  .dac-compare-table__frame .dac-compare-table__row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .dac-compare-table__frame .dac-compare-table__cell {
+    grid-column: span var(--_span, 1);
+  }
+}

@@ -1,0 +1,83 @@
+/* Trusted by · split (Figma IT Audit 983:1037 desktop, 986:1077 mobile).
+   Desktop: heading and lead in columns 1 to 4, logos in columns 5 to 12, vertically centred.
+   Tablet: heading above, logos 5 per row. Mobile: logos 3 per row (box 64 px high).
+   Logos sit in equal fixed boxes (no outline, no fill), each at its own optical size from the data,
+   the same way as in Trusted by and the Tech stack. */
+.dac-trusted-by-split {
+  --_box-h: var(--space-8);    /* 64 px */
+  --_per-row: 3;
+}
+
+.dac-trusted-by-split__heading {
+  --col-lg: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-block-end: var(--heading-gap);
+  color: var(--text-primary);
+}
+
+.dac-trusted-by-split__title {
+  max-width: 100%;
+}
+
+.dac-trusted-by-split__text {
+  max-width: 75ch;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-trusted-by-split__logos {
+  --col-lg: 5 / -1;
+  display: grid;
+  grid-template-columns: repeat(var(--_per-row), minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Equal box; the logo is centred and clipped by it */
+.dac-trusted-by-split__logo {
+  position: relative;
+  height: var(--_box-h);
+  overflow: hidden;
+}
+
+/* Logo size comes from the data (percent of the box); contain keeps the ratio */
+.dac-trusted-by-split__image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--logo-w, 52%);
+  height: var(--logo-h, 44%);
+  max-width: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.dac-trusted-by-split--grayscale .dac-trusted-by-split__image {
+  filter: grayscale(1);
+}
+
+@media (min-width: 768px) {
+  .dac-trusted-by-split {
+    --_box-h: calc(var(--space-8) + var(--space-2)); /* 72 px */
+    --_per-row: 5;
+  }
+
+  .dac-trusted-by-split__logos {
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-trusted-by-split__heading {
+    margin-block-end: 0;
+  }
+
+  .dac-trusted-by-split__logos {
+    align-self: center;
+  }
+}

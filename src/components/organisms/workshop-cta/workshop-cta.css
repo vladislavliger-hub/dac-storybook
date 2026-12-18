@@ -1,5 +1,5 @@
-/* Workshop CTA: panel with the gradient strip, H2, text and one primary button.
-   Figma 918:5323 (desktop), 918:5744 (mobile).
+/* Workshop CTA: panel with the gradient strip, optional kicker, H2, text and one primary button.
+   Figma 918:5323 (desktop), 918:5744 (mobile); IT Audit variants 980:4777 and 983:963.
    Mobile: the panel runs edge to edge and is the section (no white padding around it).
    Tablet (not designed): the panel sits in the 8 column grid on a white section, text across the panel.
    Desktop: the panel spans 12 columns and is a subgrid of the page grid, so with 64 px padding the
@@ -37,9 +37,25 @@
   gap: var(--space-5);
 }
 
+/* Kicker and heading: 16 px apart (Figma 983:966), 24 px to the button */
+.dac-workshop-cta__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
 /* The heading molecule is the text block here; the panel sets the spacing */
 .dac-workshop-cta__content .dac-section-heading {
   margin-block-end: 0;
+}
+
+/* Optional kicker above the H2: P big ("Sounds good?", IT Audit 983:968) */
+.dac-workshop-cta__kicker {
+  color: var(--text-primary);
+  font-size: var(--fs-p-big);
+  line-height: var(--lh-p-big);
+  font-weight: var(--fw-regular);
 }
 
 .dac-workshop-cta__ornament {

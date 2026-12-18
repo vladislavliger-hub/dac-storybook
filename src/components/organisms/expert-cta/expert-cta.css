@@ -1,0 +1,167 @@
+/* Expert CTA (Figma IT Audit 980:4824 desktop, 984:1176 mobile).
+   A #F6F6F7 card on the white section, sharp corners, no shadow. The card is a subgrid of the page
+   grid, so the portrait and the text start on page column lines.
+   Mobile: square portrait in columns 1 to 2, the name in columns 3 to 4, title and button below.
+   Tablet and desktop: portrait in columns 1 to 2 at the full card height, text from column 3 with
+   48 px padding (Figma: photo 188 px, text from 212 px).
+   The DAC ornament (ink at 6%, in the file) sits past the bottom right corner and the card clips it.
+   The portrait has no color overlay or tint. */
+
+.dac-expert-cta__card {
+  --_card: var(--color-surface-2);
+  --_pad: var(--space-5);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  grid-template-columns: subgrid;
+  column-gap: var(--grid-gutter);
+  align-items: start;
+  padding-block-end: var(--space-6);
+  background-color: var(--_card);
+  color: var(--color-ink);
+}
+
+/* On the sunken section the card turns white */
+.dac-expert-cta--sunken .dac-expert-cta__card {
+  --_card: var(--color-surface);
+}
+
+/* Behind the text (negative z-index inside the card's own stacking context), never clickable */
+.dac-expert-cta__ornament {
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: calc(-1 * (var(--space-7) + var(--space-2)));  /* -56 px */
+  inset-block-end: calc(-1 * (var(--space-8) + var(--space-2)));   /* -72 px */
+  width: calc(2 * var(--space-9) + var(--space-6));                /* 224 px */
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+.dac-expert-cta__photo {
+  position: relative;
+  grid-column: 1 / span 2;
+  grid-row: 1;
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--color-surface-3);
+}
+
+.dac-expert-cta__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Name and role: one eyebrow line, no marker */
+.dac-expert-cta__person {
+  grid-column: 3 / -1;
+  grid-row: 1;
+  align-self: center;
+  padding-inline-end: var(--space-4);
+  color: var(--color-ink);
+}
+
+.dac-expert-cta__title,
+.dac-expert-cta__text,
+.dac-expert-cta__action {
+  grid-column: 1 / -1;
+  padding-inline: var(--_pad);
+}
+
+.dac-expert-cta__text {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-expert-cta__title {
+  margin-block-start: var(--space-5);
+}
+
+/* Mobile: H4 size, so the title keeps one line next to the 2-column portrait (Figma 984:1176) */
+@media (max-width: 767.98px) {
+  .dac-expert-cta .dac-expert-cta__title {
+    font-size: var(--fs-h4);
+    line-height: var(--lh-h4);
+  }
+}
+
+.dac-expert-cta__action {
+  margin-block-start: var(--space-5);
+}
+
+/* Without a portrait: the name line opens the card */
+.dac-expert-cta__card--no-photo {
+  padding-block-start: var(--space-6);
+}
+
+.dac-expert-cta__card--no-photo .dac-expert-cta__person {
+  grid-column: 1 / -1;
+  padding-inline: var(--_pad);
+}
+
+@media (min-width: 768px) {
+  .dac-expert-cta__card {
+    --_pad: var(--space-7);
+    padding-block-end: 0;
+    padding-inline-end: var(--_pad);
+  }
+
+  .dac-expert-cta__ornament {
+    inset-inline-end: calc(-1 * (var(--space-8) + var(--space-5)));  /* -88 px */
+    inset-block-end: calc(-1 * (var(--space-9) + var(--space-4)));   /* -112 px */
+    width: calc(3 * var(--space-9) + var(--space-7));                /* 336 px */
+  }
+
+  .dac-expert-cta__photo {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 4;
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+
+  .dac-expert-cta__person,
+  .dac-expert-cta__title,
+  .dac-expert-cta__text,
+  .dac-expert-cta__action {
+    grid-column: 3 / -1;
+    padding-inline: 0;
+  }
+
+  .dac-expert-cta__text {
+    grid-row: 3;
+  }
+
+  .dac-expert-cta__person {
+    grid-row: 1;
+    align-self: start;
+    padding-block-start: var(--_pad);
+  }
+
+  .dac-expert-cta__title {
+    grid-row: 2;
+    margin-block-start: var(--space-4);
+  }
+
+  .dac-expert-cta__action {
+    grid-row: 4;
+    margin-block-start: var(--space-5);
+    padding-block-end: var(--_pad);
+  }
+
+  .dac-expert-cta__card--no-photo {
+    padding-block-start: 0;
+    padding-inline-start: var(--_pad);
+  }
+
+  .dac-expert-cta__card--no-photo :is(.dac-expert-cta__person, .dac-expert-cta__title, .dac-expert-cta__text, .dac-expert-cta__action) {
+    grid-column: 1 / -1;
+  }
+}

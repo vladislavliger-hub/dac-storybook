@@ -1,7 +1,20 @@
-/* Applications (Figma 918:5225 desktop, 918:5660 mobile).
-   Split heading in columns 1 to 4, tiles in columns 5 to 12 on desktop (2 per row, 4 columns each).
+/* Applications / feature tiles. Figma: Eye Tracking 918:5225 / 918:5660; TensorFlow 990:5035,
+   991:5010, 992:5009, 992:5090; PoC 995:5300, 995:5381, 997:5389 (desktop; mobile ids in the JS).
+   Split (default): heading in columns 1 to 4, tiles in columns 5 to 12, 2 per row.
+   Stacked: heading above, tiles across the 12 columns, 2 or 3 per row.
    Tablet: heading above, 2 tiles per row. Mobile: heading above, 1 tile per row.
-   Tiles are white panels on the sunken ground: sharp corners, no shadow, not interactive. */
+   A last tile alone in its row spans the row (Figma: Smart cities, the PoC "What we do" last tile,
+   TensorFlow Deployment and Interoperability).
+   Tiles are flat panels: sharp corners, no shadow, not interactive (only an inner link is). */
+
+.dac-applications {
+  --_tile: var(--color-surface);
+}
+
+/* White ground, #F6F6F7 tiles */
+.dac-applications--light {
+  --_tile: var(--color-surface-2);
+}
 
 .dac-applications__tiles {
   --col-lg: 5 / -1;
@@ -10,17 +23,22 @@
   gap: var(--grid-gutter);
 }
 
+.dac-applications--stacked .dac-applications__tiles {
+  --col-lg: 1 / -1;
+}
+
 .dac-applications__tile {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
+  min-width: 0;
   padding: var(--space-5);
-  background-color: var(--color-surface);
+  background-color: var(--_tile);
   color: var(--color-ink);
 }
 
-/* On a white section the tiles need an edge */
+/* On a white section with white tiles the tiles need an edge */
 .dac-applications--outlined .dac-applications__tile {
   border: 1px solid var(--border-subtle);
 }
@@ -30,6 +48,11 @@
   flex: none;
 }
 
+/* Cool Blue line icons (Figma TensorFlow and PoC tiles); 3.6:1 on white, above the 3:1 for graphics */
+.dac-applications__icon--blue {
+  color: var(--color-cool-blue);
+}
+
 .dac-applications__title {
   font-size: var(--fs-h5);
   line-height: var(--lh-h5);
@@ -37,9 +60,56 @@
   letter-spacing: var(--tracking-heading);
 }
 
-.dac-applications__text {
+.dac-applications__text,
+.dac-applications__list-title,
+.dac-applications__list {
   font-size: var(--fs-p);
   line-height: var(--lh-p);
+}
+
+.dac-applications__list-title {
+  font-weight: var(--fw-bold);
+}
+
+.dac-applications__tile .dac-applications__list {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+}
+
+.dac-applications__tag {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-secondary);
+}
+
+/* Long link labels wrap inside the tile ("Check Predictive Maintenance Solutions").
+   Inline layout keeps the arrow right after the last word instead of at the tile edge. */
+.dac-applications__link .dac-button {
+  display: inline;
+}
+
+/* The label wraps at its spaces. Its end padding reserves the gap and the 16 px arrow on the last
+   line, and the arrow's negative margin pulls it into that space, so the arrow never wraps alone. */
+.dac-applications__link .dac-button__label {
+  padding-inline-end: calc(var(--space-2) + 16px);
+  white-space: normal;
+}
+
+.dac-applications__link .dac-button__icon {
+  margin-inline-start: -16px;
+  vertical-align: -0.1em;
+}
+
+/* Photo above the heading (PoC "What we do"): across the grid, natural ratio */
+.dac-applications__media {
+  margin: 0 0 var(--space-7);
+}
+
+.dac-applications__image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media (min-width: 768px) {
@@ -50,5 +120,37 @@
   .dac-applications__tile {
     gap: var(--space-4);
     padding: var(--space-6);
+  }
+
+  .dac-applications__tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-applications__media {
+    margin-block-end: var(--space-8);
+  }
+
+  /* Split headings at H3 size (Figma Brand/H3 28 px in the 4-column heading) */
+  .dac-applications--title-h3 .dac-section-heading__title {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+
+  .dac-applications--3up .dac-applications__tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dac-applications--3up .dac-applications__tile:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .dac-applications--3up .dac-applications__tile:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  .dac-applications--3up .dac-applications__tile:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
   }
 }

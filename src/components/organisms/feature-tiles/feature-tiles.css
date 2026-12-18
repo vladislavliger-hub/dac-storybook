@@ -1,0 +1,84 @@
+/* Feature tiles (Figma IT Audit: What you get 980:4789 / 984:1146, Hidden risks 980:4743 / 984:1106).
+   Desktop: heading (and lead) in columns 1 to 4, tiles 2 per row in columns 5 to 12, under an
+   optional H4 group title. Tablet: heading above, tiles 2 per row. Mobile: 1 per row.
+   The tiles are the Benefits tiles (benefitCard); title-only tiles are a row on mobile
+   (icon left of the title, Figma 984:1109). */
+.dac-feature-tiles__heading {
+  --col-lg: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-block-end: var(--heading-gap);
+  color: var(--text-primary);
+}
+
+.dac-feature-tiles__title {
+  max-width: 100%;
+}
+
+.dac-feature-tiles__lead {
+  max-width: 75ch;
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+}
+
+.dac-feature-tiles__content {
+  --col-lg: 5 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.dac-feature-tiles__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dac-feature-tiles__item {
+  display: flex;
+  min-width: 0;
+}
+
+/* White ground: the tiles take the sunken fill */
+.dac-feature-tiles--light .dac-benefit-card {
+  --_tile-ground: var(--color-surface-2);
+}
+
+/* Title-only tiles on mobile: icon left of the title, centred */
+.dac-feature-tiles--compact .dac-benefit-card {
+  flex-direction: row;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .dac-feature-tiles__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dac-feature-tiles--compact .dac-benefit-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* An odd last tile spans the row */
+  .dac-feature-tiles__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-feature-tiles__heading {
+    margin-block-end: 0;
+  }
+
+  .dac-feature-tiles__content {
+    gap: var(--space-5);
+  }
+}

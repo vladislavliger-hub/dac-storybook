@@ -58,3 +58,103 @@
     margin: 0;
   }
 }
+
+/* ------------------------------------------------------------------------------------------------
+   List variant (TensorFlow, Figma 991:4985 desktop, 993:5237 mobile): H2 across the grid, then
+   cases separated by hairlines. Cases sit on the page grid through subgrid.
+   Lead case (photo): text columns 1 to 5, photo from column 7, vertically centred.
+   Compact case (no photo): H3 columns 1 to 5, text from column 7, tops aligned.
+   Tablet: text in 6 of 8 columns, photo below across 8. Mobile: stacked; the lead photo bleeds to
+   the screen edges and takes the place of the hairline before the next case.
+   ------------------------------------------------------------------------------------------------ */
+
+.dac-case-study--list .dac-case-study__intro {
+  --col-lg: 1 / -1;
+}
+
+.dac-case-study__cases,
+.dac-case-study__case {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.dac-case-study__case + .dac-case-study__case {
+  margin-block-start: var(--heading-gap);
+  padding-block-start: var(--heading-gap);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.dac-case-study__case > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.dac-case-study__case-title {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text-primary);
+  text-wrap: pretty;
+}
+
+.dac-case-study__case-head,
+.dac-case-study__case-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.dac-case-study__case-body {
+  margin-block-start: var(--space-5);
+}
+
+/* Mobile: the lead photo bleeds to the screen edges and separates the cases on its own */
+.dac-case-study__case--lead + .dac-case-study__case {
+  margin-block-start: 0;
+  border-block-start: 0;
+}
+
+.dac-case-study__case--lead:not(:last-child) .dac-case-study__media {
+  margin-block-end: 0;
+}
+
+@media (min-width: 768px) {
+  .dac-case-study__case > .dac-case-study__text,
+  .dac-case-study__case-head,
+  .dac-case-study__case-body {
+    grid-column: 1 / span 6;
+  }
+
+  .dac-case-study__case--lead + .dac-case-study__case {
+    margin-block-start: var(--heading-gap);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .dac-case-study__case-title {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dac-case-study__case > .dac-case-study__text,
+  .dac-case-study__case-head {
+    grid-column: 1 / span 5;
+  }
+
+  .dac-case-study__case > .dac-case-study__media {
+    grid-column: 7 / -1;
+  }
+
+  .dac-case-study__case-body {
+    grid-column: 7 / -1;
+    margin-block-start: 0;
+  }
+
+  .dac-case-study__case--compact {
+    align-items: start;
+  }
+}

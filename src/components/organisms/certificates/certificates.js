@@ -1,6 +1,6 @@
 import { divider as dividerAtom } from "../../atoms/divider/divider.js";
 import { asset } from "../../../utils/asset.js";
-import { cx } from "../../../utils/html.js";
+import { cx, nbsp } from "../../../utils/html.js";
 import "./certificates.css";
 
 /** Certificate and partner badges of the Eye Tracking page, in the Figma order (raster files from Figma). */
@@ -30,22 +30,30 @@ export const certificateBadge = ({ src, alt, width, height }) =>
  * Certificates: a row of certificate and partner badges under a hairline
  * (Figma desktop 918:5277, mobile 918:5705). Desktop and tablet: one row, spread from the first
  * to the last column. Mobile: 3 per row, each badge in a 96 x 96 box.
- * The section has no visible heading in the design, so the H2 is visually hidden.
+ * By default the H2 is visually hidden (Eye Tracking design); with `showTitle` it shows in H4 size
+ * between the hairline and the badges (BOT page "Our certifications", Figma 1111:2392 / 1115:2527).
  *
  * @param {object} props
  * @param {Array<{src: string, alt: string, width?: number, height?: number}>} [props.items] 3 to 6 badges
- * @param {string} [props.title="Certificates"] H2 for screen readers (visually hidden)
+ * @param {string} [props.title="Certificates"] H2 text; about 30 characters when shown, no period
+ * @param {boolean} [props.showTitle=false] show the H2 (H4 size); false keeps it for screen readers only
  * @param {boolean} [props.divider=true] hairline above the badges; after a white section the block
  *   then joins it without extra top padding
  * @param {string} [props.className=""]
  */
-export const certificates = ({ items = CERTIFICATES, title = "Certificates", divider = true, className = "" } = {}) => {
+export const certificates = ({
+  items = CERTIFICATES,
+  title = "Certificates",
+  showTitle = false,
+  divider = true,
+  className = "",
+} = {}) => {
   const id = `dac-certificates-title-${++uid}`;
   return (
-    `<section class="${cx("dac-section", "dac-certificates", divider && "dac-certificates--divider", className)}" aria-labelledby="${id}">` +
+    `<section class="${cx("dac-section", "dac-certificates", divider && "dac-certificates--divider", showTitle && "dac-certificates--titled", className)}" aria-labelledby="${id}">` +
     `<div class="dac-container"><div class="dac-grid">` +
     (divider ? dividerAtom({ kind: "line", className: "dac-certificates__divider" }) : "") +
-    `<h2 class="dac-visually-hidden" id="${id}">${title}</h2>` +
+    `<h2 class="${showTitle ? "dac-certificates__title" : "dac-visually-hidden"}" id="${id}">${showTitle ? nbsp(title) : title}</h2>` +
     `<ul class="dac-certificates__list" data-reveal>${items.map(certificateBadge).join("")}</ul>` +
     `</div></div></section>`
   );

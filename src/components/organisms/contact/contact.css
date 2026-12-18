@@ -43,6 +43,19 @@
   padding-block-start: var(--space-2);
 }
 
+/* Small print under the button (reCAPTCHA note) */
+.dac-contact__note {
+  color: var(--text-secondary);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.dac-contact__note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* Full-width submit on mobile (Figma 918:5902) */
 .dac-contact__submit {
   width: 100%;

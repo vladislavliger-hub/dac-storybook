@@ -129,6 +129,14 @@
   background: none;
   font-size: var(--fs-p);
   line-height: var(--lh-p);
+  /* A long original label wraps on narrow screens instead of running past the margin; the arrow stays on the last line */
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+}
+
+.dac-button--link .dac-button__icon {
+  flex-shrink: 0;
 }
 
 .dac-button--link.dac-button--dark {

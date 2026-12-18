@@ -1,5 +1,6 @@
-/* Team (Figma 918:5249 desktop, 918:5679 mobile).
+/* Team (Figma 918:5249 desktop, 918:5679 mobile; columns layout: IT Audit 983:975, 986:1043).
    Desktop: 2 x 2 horizontal person cards, each 6 columns wide, portrait on the left (3/8 of the card).
+   Desktop, columns layout: 3 vertical cards, 4 columns each, portrait on top at 10:9 (Figma 400 x 360).
    Tablet: 1 card per row, still horizontal, so the bio keeps about 50 characters per line
    (2 per row would leave about 20).
    Mobile: cards stacked, portrait on top.
@@ -100,5 +101,22 @@
 @media (min-width: 1280px) {
   .dac-team__cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Columns layout (IT Audit): 3 vertical cards per row on desktop */
+@media (min-width: 1280px) {
+  .dac-team--columns .dac-team__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dac-team--columns .dac-team__card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dac-team--columns .dac-team__photo {
+    aspect-ratio: 10 / 9;
+    min-height: 0;
   }
 }
